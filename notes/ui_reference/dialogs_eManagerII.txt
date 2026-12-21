@@ -1,0 +1,69 @@
+--- DIALOG 9013 ---
+  Arrange Windows
+  MS Sans Serif
+  Select &Window:
+  &Activate
+  &OK
+  )>
+  &Save
+  :>
+  &Close Window
+  K>
+  Casca&de
+  \>
+  Tile &Horizontally
+  m>
+  Tile &Vertically
+  ~>
+  Minimi&ze
+--- DIALOG 9018 ---
+  Tip of the Day
+  MS Sans Serif
+  &Close
+  N
+
+  &Show tips at startup
+  &Next Tip
+--- DIALOG 9019 ---
+  Standard
+  MS Sans Serif
+  +
+
+  &Colors:
+--- DIALOG 9020 ---
+  Custom
+  MS Sans Serif
+  +
+
+  &Colors:
+  wV
+  &Hue:
+  j!
+  1i
+
+  msctls_updown32
+  Spin1
+  &Sat:
+  z!
+  1z
+
+  msctls_updown32
+  Spin2
+  &Lum:
+  msctls_updown32
+  Spin3
+  Al
+  &Red:
+  Yj!
+  qi
+  msctls_updown32
+  Spin1
+  A}
+  &Green:
+  Yz!
+  qz
+  msctls_updown32
+  Spin2
+  &Blue:
+  msctls_updown32
+  Spin3

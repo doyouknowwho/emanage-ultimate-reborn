@@ -1,0 +1,48 @@
+{
+  "name": "emu-lg2-viewer",
+  "displayName": "EMU .lg2 Log Viewer",
+  "description": "Visualiseur de fichiers log GReddy e-Manage Ultimate (.lg2) : en-tête, graphiques temporels et table des 106 canaux.",
+  "version": "0.1.0",
+  "publisher": "actif-emu",
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": [
+    "Visualization",
+    "Data Science"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "emu.lg2Viewer",
+        "displayName": "EMU LG2 Log Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.lg2"
+          },
+          {
+            "filenamePattern": "*.LG2"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "emu.lg2Viewer.exportCsv",
+        "title": "EMU LG2: Exporter les canaux en CSV"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.84.0",
+    "typescript": "^5.4.0"
+  }
+}

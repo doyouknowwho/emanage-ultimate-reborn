@@ -1,0 +1,35 @@
+{
+ "id": "ralenti_came_essai1",
+ "note": "Essai 1 - ralenti facon came agressive. UNE SEULE ligne (2.2 V), colonne 700 tr/min a -5 deg, 800 tr/min a 0. Premiere ecriture d'allumage : on lit l'accuse avant d'aller plus loin.",
+ "summary": [
+  "ALL  -5 deg a 700 tr/min (ligne ralenti 2.2 V)",
+  "ALL   0 deg a 800 tr/min : le couple revient d'un coup",
+  "1 seule ligne - premiere ecriture d'allumage",
+  "Conduite non touchee : charge trop basse des que tu roules"
+ ],
+ "writes": [
+  {
+   "map": "ign_adj_p",
+   "page": 16,
+   "row": 1,
+   "words": [
+    0,
+    65486,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

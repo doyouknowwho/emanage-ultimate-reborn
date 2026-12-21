@@ -1,0 +1,18 @@
+--- MENU 9014 ---
+  RClickOutlookBar
+  S&mall Icons
+  Lar&ge Icons
+  RClickHexEdit
+  &Undo
+  Cu&t
+  &Copy
+  &Paste
+  &Delete
+  Select &All
+  RClickHeader
+  Sort Ascending
+  Sort Descending
+  Alignment
+  Align Left
+  Align Center
+  Align Right

@@ -1,0 +1,14 @@
+{
+  "_comment": "Ajoute ce serveur MCP à Claude Desktop (claude_desktop_config.json) ou Claude Code (.mcp.json). Lance l'app desktop d'abord (le serveur MCP s'y connecte en HTTP sur le port 8910).",
+  "mcpServers": {
+    "e-manage-reborn": {
+      "command": "C:\\path\\to\\emanage-ultimate-reborn\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\path\\to\\emanage-ultimate-reborn\\reborn_app\\mcp_server\\server.py"
+      ],
+      "env": {
+        "REBORN_BASE_URL": "http://127.0.0.1:8910"
+      }
+    }
+  }
+}

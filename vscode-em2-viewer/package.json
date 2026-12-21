@@ -1,0 +1,38 @@
+{
+  "name": "emu-em2-viewer",
+  "displayName": "EMU .EM2 Map Viewer",
+  "description": "Visualiseur de fichiers cartographie GReddy e-Manage Ultimate (.EM2) : cartes 16x16 (injection, allumage, A/F, airflow) avec axes et heatmap.",
+  "version": "0.1.0",
+  "publisher": "actif-emu",
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": [
+    "Visualization",
+    "Data Science"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "emu.em2Viewer",
+        "displayName": "EMU EM2 Map Viewer",
+        "selector": [
+          { "filenamePattern": "*.EM2" },
+          { "filenamePattern": "*.em2" }
+        ],
+        "priority": "default"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.84.0",
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,17 @@
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+
+def main() -> int:
+    root = Path(__file__).resolve().parent
+    sys.path.insert(0, str(root / "src"))
+
+    from emu_client.emgusb_bridge import main as bridge_main
+
+    return bridge_main(sys.argv[1:])
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

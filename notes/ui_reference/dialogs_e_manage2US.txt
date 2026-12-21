@@ -1,0 +1,547 @@
+--- DIALOG 97 ---
+  msctls_updown32
+  Spin1
+  start
+  1DIV=
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  ms
+--- DIALOG 100 ---
+  GReaddy e-manage support tool Version information
+  GReddy e-manage Ultimate
+  Copyright (C) 2001-2004 TRUST Co.,Ltd
+  OK
+  Static
+  D&^
+  e-manage Ultimate F/W
+  Static
+  D3_
+  e-manage Ultimate Update File Version
+  Static
+  DD^
+  v-manage F/W
+  Static
+  DQ_
+  v-manage Update File Version
+  Static
+  Db^
+  f-manage F/W
+  Static
+  Do_
+  f-manage Update File Version
+  Static
+--- DIALOG 102 ---
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  \j
+  abc
+  abc
+  Static
+--- DIALOG 108 ---
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  Button1
+  0q
+  Button1
+  \X
+  Static
+  Static
+  Static
+--- DIALOG 110 ---
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  Static
+  Static
+--- DIALOG 112 ---
+  F#F
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  \J
+  Static
+  z!
+  Static
+  Static
+--- DIALOG 119 ---
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  
+i
+  Static
+  Static
+--- DIALOG 128 ---
+  TODO: 
+--- DIALOG 129 ---
+  -D
+  =(
+  ]D
+  mD
+  }D
+  :K
+  M-<
+  M=<
+  MM<
+  M(
+  M]<
+  ](
+  Mm<
+  M}<
+--- DIALOG 131 ---
+  c"
+  c(
+  s"
+  s(
+  [>+
+  NORMAL
+  >.
+  REVERSE
+  NOW/MIN/MAX
+  1S
+  NOW
+  JS(
+  wS
+  1c
+  MIN
+  Jc(
+  wb
+  1s
+  MAX
+  Js(
+  ws
+  S(
+  R6p
+--- DIALOG 132 ---
+  CH
+  ~(
+  ~8
+  [0
+  ~[?
+  ~k
+  0g
+  )
+
+  Level
+  VTEC
+  IN2
+  IN
+  OUT
+  CH1
+  <(0
+  kHz
+  
+O
+  CH2
+  L[0
+  <k0
+  n(
+  ON
+  OFF
+  nk
+  ON
+  OFF
+  8e
+  8i
+  ON
+--- DIALOG 133 ---
+  A/F
+  Yn
+  Yn
+  Yn
+  Ultimate
+  ><'
+  <
+
+  >L>
+  >\>
+  >l>
+  ms
+  >|>
+  ms
+  Input A/F select
+  f-manage
+  Input select
+  A/F
+  0-5v
+  >,'
+  rpm
+--- DIALOG 134 ---
+  8e
+  Ye
+   <V
+  y<8e
+  y<x
+  y<Ye
+   _<
+  AND
+  OR
+  Ye
+  Ye
+  Ye
+  Ye
+  OPTION1
+  <
+
+  OPTION2
+  +,
+  DIP SWITCH
+  1.
+  2.
+  3.
+  4.
+--- DIALOG 140 ---
+  =$
+--- DIALOG 142 ---
+  M$
+  M?
+  Ng%
+  Nv%
+  uv
+  ug
+  uX
+  l$!
+
+  $!
+
+  A7
+  l?(i
+--- DIALOG 143 ---
+  SECURITY SETTING
+  Q!K
+  ;92
+  OK
+  r92
+  %B
+--- DIALOG 146 ---
+  ,[
+  ms
+  ,,(
+  X+,[
+  ?@
+  1.
+  I>
+  ?R
+  2.
+  IP
+  ?c
+  3.
+  Ia
+  ?t
+  4.
+  Ir
+  5.
+  6.
+  7.
+  8.
+  Y>
+  YP
+  Ya
+  Yr
+  8 minutes
+--- DIALOG 148 ---
+  12
+  OK
+  :12
+  12
+--- DIALOG 153 ---
+   COMFIRM DATA
+  U22
+  msctls_progress32
+  Progress1
+--- DIALOG 157 ---
+  OK
+  	
+
+  	&
+  	4
+  	B
+  	P
+  	^
+  	l
+  	z
+  OPTION1
+  OPTION2
+  CH1
+  CH2
+  IN
+  OUT
+--- DIALOG 164 ---
+  vK
+  MIN
+  MAX
+  62
+  OK
+  <62
+  MIN
+  MAX
+  h1
+  Static
+   #I
+  Static
+--- DIALOG 165 ---
+   COMPARE DATA
+  U32
+  msctls_progress32
+  Progress1
+--- DIALOG 167 ---
+   MAIN UNIT UPDATE
+  V22
+  msctls_progress32
+  Progress1
+  22
+  OK
+  Static
+--- DIALOG 174 ---
+  EXPORT DATA
+--- DIALOG 197 ---
+  1F
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  NG
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  \J
+  Static
+  Static
+  M'
+  Static
+  M0
+  Static
+  M8
+  Static
+  Static
+  Static
+  f'
+  Static
+  f0
+  Static
+  f7
+  Static
+  f?
+  Static
+  fG
+  Static
+  Xv!
+--- DIALOG 198 ---
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  abc
+  Static
+  Static
+  Static
+--- DIALOG 199 ---
+  e-manage ONLINE
+  G=2
+  OK
+  |=2
+  CANCEL
+  Static
+--- DIALOG 201 ---
+  A/T
+  |+
+  |;
+  |K
+  |[
+  |k
+  rpm
+  4+>
+  + 
+  4;@
+  ; 
+  rpm/50ms
+  4K@
+  tK
+  ms
+  4[@
+  [ 
+  rpm/50ms
+  4k@
+  tk
+  ms
+--- DIALOG 202 ---
+  I/J
+  C*
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  CH
+  *!
+  CH
+  cc/min
+  msec
+  cc/min
+  msec
+  primary
+  cc/min
+  msec
+  cc/min
+  msec
+  secondary
+--- DIALOG 203 ---
+  l
+
+  Pull UP
+  Q*
+  u+l
+
+  Pull UP
+  .>jH
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  &
+
+  &
+
+  &
+
+  85
+  rpm
+  rpm
+  rpm
+  CH
+  ,*!
+  CH
+  50
+  100
+  -20
+  20
+  40
+--- DIALOG 204 ---
+  MAP SELECT
+  F
+
+  xxxxxxxxxxxxxxxxx
+  ,'F
+
+  xxxxxxxxxxxxxxxxx
+  -@[
+  xxxxxxxxxxxxxxxxxxxxxxx
+  -P[
+  xxxxxxxxxxxxxxxxxxxxxxx
+  -h[
+  xxxxxxxxxxxxxxxxxxxxxxx
+  -x[
+  xxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxx
+  ([
+  xxxxxxxxxxxxxxxxxxxxxxx
+  8[
+  xxxxxxxxxxxxxxxxxxxxxxx
+  H[
+  xxxxxxxxxxxxxxxxxxxxxxx
+  X[
+  xxxxxxxxxxxxxxxxxxxxxxx
+  h[
+  xxxxxxxxxxxxxxxxxxxxxxx
+  x[
+  xxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxx
+--- DIALOG 206 ---
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  abc
+  Static
+  Static
+--- DIALOG 207 ---
+  {6262D3A0-531B-11CF-91F6-C2863C385E30}
+  abc
+  Static
+  Static
+--- DIALOG 209 ---
+  Read Dialog
+  Read
+  j*2
+  Exit
+  start page:
+  end page:
+  *]
+  infomation
+  -
+
+  Map Type
+--- DIALOG 210 ---
+  OK
+  *2
+  +
+
+  $2
+
+  K#
+--- DIALOG 1553 ---
+  Error
+  p2
+  OK
+  p2
+  Clear
+--- DIALOG 9013 ---
+  Arrange Windows
+  MS Sans Serif
+  Select &Window:
+  &Activate
+  &OK
+  )>
+  &Save
+  :>
+  &Close Window
+  K>
+  Casca&de
+  \>
+  Tile &Horizontally
+  m>
+  Tile &Vertically
+  ~>
+  Minimi&ze
+--- DIALOG 9018 ---
+  Tip of the Day
+  MS Sans Serif
+  &Close
+  N
+
+  &Show tips at startup
+  &Next Tip
+--- DIALOG 9019 ---
+  Standard
+  MS Sans Serif
+  +
+
+  &Colors:
+--- DIALOG 9020 ---
+  Custom
+  MS Sans Serif
+  +
+
+  &Colors:
+  wV
+  &Hue:
+  j!
+  1i
+
+  msctls_updown32
+  Spin1
+  &Sat:
+  z!
+  1z
+
+  msctls_updown32
+  Spin2
+  &Lum:
+  msctls_updown32
+  Spin3
+  Al
+  &Red:
+  Yj!
+  qi
+  msctls_updown32
+  Spin1
+  A}
+  &Green:
+  Yz!
+  qz
+  msctls_updown32
+  Spin2
+  &Blue:
+  msctls_updown32
+  Spin3

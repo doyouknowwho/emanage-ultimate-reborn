@@ -1,0 +1,363 @@
+120	
+Map5View
+Map5Vi
+Map5Vi ﾌｧｲﾙ (*.map)
+.map
+Map5View.Document
+Map5Vi Document
+122	
+Map7View
+Map7Vi
+Map7Vi ﾌｧｲﾙ (*.map)
+.map
+Map7View.Document
+Map7Vi Document
+128	ＧＲｅｄｄｙ　ｅ‐ｍａｎａｇｅII　ｓｕｐｐｏｒｔ　ｔｏｏｌ
+
+129	
+Projec
+Projec
+
+
+ProjectGSC.Document
+Projec Document
+9021	Settings
+9022	Window Position
+9023	Column Info
+9024	Name
+9025	Size
+9026	Type
+9027	Modified
+9028	Automatic
+9029	Customize...
+9030	Select Directory:
+9032	...
+9033	*.*
+9034	All Files (*.*)|*.*||
+9035	Directory name:
+9036	Click push pin to keep open
+9037	The operating system is out of memory or resources.
+9038	The specified file was not found.
+9039	The specified path was not found.
+9040	The operating system denied access to the specified file.
+9041	There was not enough memory to complete the operation.
+9042	The .exe file is invalid (non-Win32® .exe or error in .exe image).
+9043	A sharing violation occurred.
+9044	The file name association is incomplete or invalid.
+9045	The DDE transaction could not be completed because the request timed out.
+9046	The DDE transaction failed.
+9047	The DDE transaction could not be completed because other DDE transactions were being processed.
+9048	There is no application associated with the given file name extension.
+9049	The specified dynamic-link library was not found.
+9050	An unknown error number %d occured.
+9051	Black
+9052	Brown
+9053	Olive Green
+9054	Dark Green
+9055	Dark Teal
+9056	Dark Blue
+9057	Indigo
+9058	Gray-80%
+9059	Dark Red
+9060	Orange
+9061	Dark Yellow
+9062	Green
+9063	Teal
+9064	Blue
+9065	Blue-Gray
+9066	Gray-50%
+9067	Red
+9068	Light Orange
+9069	Lime
+9070	Sea Green
+9071	Aqua
+9072	Light Blue
+9073	Violet
+9074	Gray-40%
+9075	Pink
+9076	Gold
+9077	Yellow
+9078	Bright Green
+9079	Turquoise
+9080	Sky Blue
+9081	Plum
+9082	Gray-25%
+9083	Rose
+9084	Tan
+9085	Light Yellow
+9086	Light Green
+9087	Light Turquoise
+9088	Pale Blue
+9089	Lavender
+9090	White
+9091	Gray
+9092	Maroon
+9093	Olive
+9094	Navy
+9095	Purple
+9096	Silver
+9097	Fuchsia
+9098	No Fill
+9099	No Color
+9100	Automatic
+9101	Automatic Color
+9102	More Colors...
+9103	More Colors
+9104	Standard Colors
+9105	Tip text
+9106	Did you know...
+9107	The specified file does not exist.
+9108	Error reading file.
+9109	Colors
+9110	New
+9111	Current
+9112	Directories:
+9113	Files:
+9120	New
+9121	Delete
+9122	Move Up
+9123	Move Down
+9158	Sort Ascending
+Sort Ascending
+9159	Sort Descending
+Sort Descending
+9160	Aligns the paragraph at the left margin
+Align Left
+9161	Centers the paragraph between the margins
+Center
+9162	Aligns the paragraph at the right margin
+Align Right
+9163	Show large icons
+Large Icons
+9164	Show small icons
+Small Icons
+9165	Remove from Outlook Bar
+9166	Rename Shortcut
+9167	Remove Group
+9168	Rename Group
+9171	Hex
+9172	Show &More Buttons
+9173	Show &Fewer Buttons
+9175	Configure buttons
+32700	リアルタイム通信の切り替え
+リアルタイム通信の切り替え
+32701	本体の設定データを取得します
+本体の設定データを取得
+32702	本体の設定データと比較します
+本体と設定データ比較
+32703	本体へ設定データを送信します
+本体へ設定データを送信
+32704	本体プログラムのアップデートをおこないます。
+本体プログラムのアップデート  MAIN UNIT UPDATE
+32772	本体設定情報
+本体設定情報
+32773	MAPﾄﾚｰｽ
+MAPﾄﾚｰｽ
+32785	倍率：1/ 
+32787	リアルタイム表示画面を表示します
+リアルタイム表示
+32788	データ解析画面を表示します
+データ解析
+32796	既存ファイルを開く
+開く
+32797	名前を付けて保存
+名前を付けて保存
+32799	新しいﾌｧｲﾙを作成
+新規ﾌｧｲﾙ
+32800	作業中のﾌｧｲﾙを上書きして保存
+保存
+32807	※必要
+32808	本体の設定データを確定し次回起動時も有効にします
+本体の設定データを確定  COMFIRM DATA
+32811	※必要
+32812	MAPデータを印刷します
+印刷
+32813	MAPのフォントを小サイズに変更します
+MAPのフォントを小サイズに変更します
+32814	MAPのフォントを中サイズに変更します
+MAPのフォントを中サイズに変更します
+32815	MAPのフォントを大サイズに変更します
+MAPのフォントを大サイズに変更します
+32816	MAPのフォントを特大サイズに変更します
+MAPのフォントを特大サイズに変更します
+32821	MAP SELECT
+MAP SELECT
+32823	エアフロ補正MAP
+エアフロ補正MAP
+32825	ブーストリミッタカット設定
+ブーストリミッタカット設定
+32826	エンジンストール防止設定
+エンジンストール防止設定
+32827	VTEC設定
+VTEC設定
+32828	インジェクター増量MAP
+インジェクター増量MAP
+32829	点火時期補正MAP
+点火時期補正MAP
+32830	追加インジェクターMAP
+追加インジェクターMAP
+32832	MAP SELECTの 表示/非表示
+MAP SELECTの表示切り替え
+32833	MAP ボタンの 表示/非表示
+ボタンの表示切り替え
+32839	プロテクト設定
+プロテクト設定  Security Setting
+32840	ｲﾝｼﾞｹﾞｰﾀｰの 表示/非表示
+ｲﾝｼﾞｹﾞｰﾀｰの表示切り替え
+32867	排気量設定
+排気量設定
+40005	相対圧力（x100kPa）
+40006	相対圧力（kg/cm2）
+40007	相対圧力（mnHg）
+40008	相対圧力（PSI）
+40009	絶対圧力（x100kPa）
+40010	絶対圧力（kg/cm2）
+40011	絶対圧力（mnHg）
+40012	絶対圧力（PSI）
+40013	相対圧換算表示
+相対圧換算表示
+40014	温度(C)
+40015	温度(F)
+40016	インジェクター補正-噴射率
+40017	インジェクター補正-噴射時間
+40018	レブリミッター（噴射率）
+40019	レブリミッター（噴射時間）
+40020	追加インジェクター（噴射時間）
+40021	追加インジェクター（噴射時間）
+40022	点火時期補正（点火補正）
+40023	点火時期補正（点火時期）
+40026	データロガー
+データロガー
+40027	MAPトレース
+MAPトレース
+40103	マップツリーの表示・非表示
+マップツリーの表示・非表示
+40104	ﾂｰﾙ ﾊﾞｰの 表示/非表示
+ﾂｰﾙ ﾊﾞｰの表示切り替え
+40113	元に戻す
+元に戻す
+40114	繰り返し
+繰り返し
+40115	切り取り
+切り取り
+40116	コピー
+コピー
+40117	貼り付け
+貼り付け
+40119	選択された範囲を均等に割付します
+均等割付－４隅
+40120	選択された範囲を均等に割付します
+均等割付－行
+40121	選択された範囲を均等に割付します
+均等割付－列
+40122	吸気温データ編集
+吸気温データ編集
+40123	水温データ編集
+水温データ編集
+40203	OFFLINE　　　
+40204	[　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　]
+40206	MAPツリー
+57344	ＧＲｅｄｄｙ　ｅ‐ｍａｎａｇｅ　ｓｕｐｐｏｒｔ　ｔｏｏｌ
+57345	ﾚﾃﾞｨ
+57600	新規にﾌｧｲﾙを作成
+新規ﾌｧｲﾙ
+57601	既存のﾌｧｲﾙを開く
+開く
+57602	作業中のﾌｧｲﾙを閉じる
+閉じる
+57603	作業中のﾌｧｲﾙを上書きして保存
+保存
+57604	作業中のﾌｧｲﾙを新しい名前で保存
+名前をつけて保存
+57605	印刷ｵﾌﾟｼｮﾝの変更
+ﾍﾟｰｼﾞ ﾚｲｱｳﾄの設定
+57606	ﾌﾟﾘﾝﾀ/印刷ｵﾌﾟｼｮﾝの変更
+印刷設定
+57607	作業中のﾌｧｲﾙを印刷
+印刷
+57609	印刷ｲﾒｰｼﾞを表示
+印刷ﾌﾟﾚﾋﾞｭｰ
+57616	指定のﾌｧｲﾙを開く
+指定のﾌｧｲﾙを開く
+57617	指定のﾌｧｲﾙを開く
+57618	指定のﾌｧｲﾙを開く
+57619	指定のﾌｧｲﾙを開く
+57620	指定のﾌｧｲﾙを開く
+57621	指定のﾌｧｲﾙを開く
+57622	指定のﾌｧｲﾙを開く
+57623	指定のﾌｧｲﾙを開く
+57624	指定のﾌｧｲﾙを開く
+57625	指定のﾌｧｲﾙを開く
+57626	指定のﾌｧｲﾙを開く
+57627	指定のﾌｧｲﾙを開く
+57628	指定のﾌｧｲﾙを開く
+57629	指定のﾌｧｲﾙを開く
+57630	指定のﾌｧｲﾙを開く
+57631	指定のﾌｧｲﾙを開く
+57632	選択範囲を消去
+消去
+57633	すべて消去
+すべて消去
+57634	選択範囲をｺﾋﾟｰしてｸﾘｯﾌﾟﾎﾞｰﾄﾞに保存
+ｺﾋﾟｰ
+57635	選択範囲を切り取ってｸﾘｯﾌﾟﾎﾞｰﾄﾞに保存
+切り取り
+57636	指定した文字列の検索
+検索
+57637	ｸﾘｯﾌﾟﾎﾞｰﾄﾞの内容を貼り付け
+貼り付け
+57640	直前に行った動作を繰り返す
+繰り返し
+57641	指定した文字列を他の文字列で置換
+置換
+57642	ﾌｧｲﾙ内のすべてを選択
+すべて選択
+57643	直前に行った動作を元に戻す
+元に戻す
+57644	直前に行った動作を繰り返す
+繰り返す
+57648	作業中のｳｨﾝﾄﾞｳを複写して表示
+新規ｳｨﾝﾄﾞｳ
+57649	ｳｨﾝﾄﾞｳの下部にｱｲｺﾝを整列
+ｱｲｺﾝの整列
+57650	ｳｨﾝﾄﾞｳを重ねて表示
+重ねて表示
+57651	ｳｨﾝﾄﾞｳを並べて表示
+並べて表示
+57652	ｳｨﾝﾄﾞｳを並べて表示
+並べて表示
+57653	作業中のｳｨﾝﾄﾞｳを分割
+分割
+57664	ﾌﾟﾛｸﾞﾗﾑの情報、ﾊﾞｰｼﾞｮﾝそして著作権を表示
+ﾊﾞｰｼﾞｮﾝ情報
+57665	ｱﾌﾟﾘｹｰｼｮﾝを終了し、ﾌｧｲﾙの保存を指示
+終了
+57667	ﾍﾙﾌﾟ ﾄﾋﾟｯｸの一覧
+ﾍﾙﾌﾟ ﾄﾋﾟｯｸ
+57680	次のｳｨﾝﾄﾞｳに切り替える
+次のﾍﾟｲﾝ
+57681	前のｳｨﾝﾄﾞｳに切り替える
+前のﾍﾟｲﾝ
+59136	EXT
+59137	CAP
+59138	NUM
+59139	SCRL
+59140	上書
+59141	記録
+59142	ｶﾅ
+59392	ﾂｰﾙ ﾊﾞｰの 表示/非表示
+ﾂｰﾙ ﾊﾞｰの表示切り替え
+59393	ｽﾃｰﾀｽ ﾊﾞｰの 表示/非表示
+ｽﾃｰﾀｽ ﾊﾞｰの表示切り替え
+61184	ｳｨﾝﾄﾞｳのｻｲｽﾞを変更
+61185	ｳｨﾝﾄﾞｳの位置を変更
+61186	ｳｨﾝﾄﾞｳを最小化する
+61187	ｳｨﾝﾄﾞｳを最大化する
+61188	次のｳｨﾝﾄﾞｳに切り替える
+61189	前のｳｨﾝﾄﾞｳに切り替える
+61190	作業中のｳｨﾝﾄﾞｳを閉じ、変更したﾌｧｲﾙの保存を指示
+61202	ｳｨﾝﾄﾞｳを通常のｻｲｽﾞに戻す
+61203	ｱﾌﾟﾘｹｰｼｮﾝの切り替え
+61215	指定のｳｨﾝﾄﾞｳを表示
+61445	印刷ﾌﾟﾚﾋﾞｭｰ ﾓｰﾄﾞの終わり
+ﾌﾟﾚﾋﾞｭｰのｷｬﾝｾﾙ

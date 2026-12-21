@@ -1,0 +1,71 @@
+# Whitelist: only the reverse-engineering knowledge and our own code are published.
+# Everything else (GReddy binaries, raw decompiler output, manuals, videos,
+# personal logs, virtualenv, build output) stays local.
+/*
+!/.gitignore
+!/README.md
+!/PROTOCOL.md
+!/LICENSE
+!/CLAUDE.md
+!/SETUP_RE_VSCODE.md
+!/.github/
+!/EMU REVERSE ENGINEERING - librairie/
+!/docs/
+!/notes/
+!/scripts/
+!/captures_usb/
+!/rebuild_client/
+!/companion_app/
+!/reborn_app/
+!/bridge_emgusb/
+!/vscode-em2-viewer/
+!/vscode-lg2-viewer/
+!/tools/
+
+# notes: keep the write-ups, drop bulky or raw material
+/notes/archive/
+/notes/livrables/lg2_14_09_2025_17l100/
+/notes/*.c
+/notes/*.png
+
+# bridge: sources + prebuilt shim only
+/bridge_emgusb/runtime/
+/bridge_emgusb/dist/
+/bridge_emgusb/*.exe
+/bridge_emgusb/*.pdb
+/bridge_emgusb/shim/out/*.o
+/bridge_emgusb/shim/out/*.lib
+/bridge_emgusb/shim/out/EmgUsb_raw.dll
+
+# app build output
+/reborn_app/build/
+/reborn_app/build_exe/
+/reborn_app/dist_exe/
+/reborn_app/frontend/dist/
+node_modules/
+*.vsix
+
+# generic
+__pycache__/
+*.pyc
+.venv/
+*.log
+.env
+*.sqlite
+*.db
+/bridge_emgusb/shim/.tools/
+.zig-cache/
+zig-out/
+/vscode-*/out/
+/captures_usb/Capture_USB_09032026.pcapng
+
+# GReddy / e-Manage branding and assets extracted from the original software (trademarks)
+/reborn_app/assets/_extracted_from_exe.png
+/reborn_app/assets/icon.ico
+/reborn_app/frontend/public/brand.png
+/reborn_app/frontend/public/logo.png
+/bridge_emgusb/launcher/app.ico
+/bridge_emgusb/launcher/preview_ema_*.png
+
+# local tool configs
+**/.claude/

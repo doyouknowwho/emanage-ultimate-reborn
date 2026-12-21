@@ -1,0 +1,118 @@
+9021	Settings
+9022	Window Position
+9023	Column Info
+9024	Name
+9025	Size
+9026	Type
+9027	Modified
+9028	Automatic
+9029	Customize...
+9030	Select Directory:
+9032	...
+9033	*.*
+9034	All Files (*.*)|*.*||
+9035	Directory name:
+9036	Click push pin to keep open
+9037	The operating system is out of memory or resources.
+9038	The specified file was not found.
+9039	The specified path was not found.
+9040	The operating system denied access to the specified file.
+9041	There was not enough memory to complete the operation.
+9042	The .exe file is invalid (non-Win32® .exe or error in .exe image).
+9043	A sharing violation occurred.
+9044	The file name association is incomplete or invalid.
+9045	The DDE transaction could not be completed because the request timed out.
+9046	The DDE transaction failed.
+9047	The DDE transaction could not be completed because other DDE transactions were being processed.
+9048	There is no application associated with the given file name extension.
+9049	The specified dynamic-link library was not found.
+9050	An unknown error number %d occured.
+9051	Black
+9052	Brown
+9053	Olive Green
+9054	Dark Green
+9055	Dark Teal
+9056	Dark Blue
+9057	Indigo
+9058	Gray-80%
+9059	Dark Red
+9060	Orange
+9061	Dark Yellow
+9062	Green
+9063	Teal
+9064	Blue
+9065	Blue-Gray
+9066	Gray-50%
+9067	Red
+9068	Light Orange
+9069	Lime
+9070	Sea Green
+9071	Aqua
+9072	Light Blue
+9073	Violet
+9074	Gray-40%
+9075	Pink
+9076	Gold
+9077	Yellow
+9078	Bright Green
+9079	Turquoise
+9080	Sky Blue
+9081	Plum
+9082	Gray-25%
+9083	Rose
+9084	Tan
+9085	Light Yellow
+9086	Light Green
+9087	Light Turquoise
+9088	Pale Blue
+9089	Lavender
+9090	White
+9091	Gray
+9092	Maroon
+9093	Olive
+9094	Navy
+9095	Purple
+9096	Silver
+9097	Fuchsia
+9098	No Fill
+9099	No Color
+9100	Automatic
+9101	Automatic Color
+9102	More Colors...
+9103	More Colors
+9104	Standard Colors
+9105	Tip text
+9106	Did you know...
+9107	The specified file does not exist.
+9108	Error reading file.
+9109	Colors
+9110	New
+9111	Current
+9112	Directories:
+9113	Files:
+9120	New
+9121	Delete
+9122	Move Up
+9123	Move Down
+9158	Sort Ascending
+Sort Ascending
+9159	Sort Descending
+Sort Descending
+9160	Aligns the paragraph at the left margin
+Align Left
+9161	Centers the paragraph between the margins
+Center
+9162	Aligns the paragraph at the right margin
+Align Right
+9163	Show large icons
+Large Icons
+9164	Show small icons
+Small Icons
+9165	Remove from Outlook Bar
+9166	Rename Shortcut
+9167	Remove Group
+9168	Rename Group
+9171	Hex
+9172	Show &More Buttons
+9173	Show &Fewer Buttons
+9175	Configure buttons

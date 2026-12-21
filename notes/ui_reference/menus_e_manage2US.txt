@@ -1,0 +1,74 @@
+--- MENU 128 ---
+  (&F)
+  (&N)	Ctrl+N
+  (&O)...	Ctrl+O
+  (&S)	Ctrl+S
+  (&A)...
+  (&P)...	Ctrl+P
+  (&R)...
+  (&X)
+  (&E)
+  (&U)	Ctrl+Z
+  (&R)	Ctrl+Y
+  (&T)	Ctrl+X
+  (&C)	Ctrl+C
+  (&P)	Ctrl+V
+  (&B)	Ctrl+B
+  (&V)
+  (&T)
+  (&M)
+  (&S)
+  (&W)
+  (&C)
+  (&T)
+  x100kPa
+  kg/cm2
+  mnHg
+  PSI
+  x100kPa
+  kg/cm2
+  mnHg
+  PSI
+  (&O)
+  MAP
+  (&M)
+  (&R)	Ctrl+R
+  (&W)	Ctrl+W
+  (&H)
+  GReddy e
+  manage support tool 
+  (&A)...
+  Office XP
+  Office 2000
+  Office 2003
+  Windows XP
+--- MENU 1552 ---
+  CH
+  CH1
+  CH2
+  CH3
+  CH4
+  CH5
+  CH6
+  CH7
+  CH8
+  CH9
+  CH10
+--- MENU 9014 ---
+  RClickOutlookBar
+  S&mall Icons
+  Lar&ge Icons
+  RClickHexEdit
+  &Undo
+  Cu&t
+  &Copy
+  &Paste
+  &Delete
+  Select &All
+  RClickHeader
+  Sort Ascending
+  Sort Descending
+  Alignment
+  Align Left
+  Align Center
+  Align Right

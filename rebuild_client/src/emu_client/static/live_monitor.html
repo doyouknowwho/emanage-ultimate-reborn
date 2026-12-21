@@ -1,0 +1,2895 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EMU Live Engine Logger</title>
+    <style>
+        :root {
+            --bg-0: #071319;
+            --bg-1: #0f252d;
+            --bg-2: #1a342f;
+            --panel: rgba(7, 12, 16, 0.74);
+            --panel-strong: rgba(9, 16, 22, 0.92);
+            --line: rgba(173, 242, 255, 0.18);
+            --line-soft: rgba(255, 255, 255, 0.06);
+            --accent: #8ef2d0;
+            --accent-hot: #ffe27a;
+            --text: #f5f4ec;
+            --muted: #a3b0b4;
+            --ok: #9af08f;
+            --warn: #ff8e72;
+            --tag-bg: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Bahnschrift, "Segoe UI Variable Display", "Trebuchet MS", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(142, 242, 208, 0.14), transparent 24%),
+                radial-gradient(circle at bottom right, rgba(255, 226, 122, 0.1), transparent 22%),
+                linear-gradient(160deg, var(--bg-0), var(--bg-1) 54%, var(--bg-2) 100%);
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+
+        .panel {
+            width: min(1380px, 100%);
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            background: var(--panel);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+            overflow: hidden;
+        }
+
+        .hero {
+            padding: 28px 28px 16px;
+            border-bottom: 1px solid var(--line-soft);
+        }
+
+        .eyebrow {
+            margin: 0 0 14px;
+            font-size: 12px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(34px, 7vw, 72px);
+            line-height: 0.94;
+            font-weight: 700;
+        }
+
+        .hero p {
+            margin: 12px 0 0;
+            max-width: 64ch;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.55;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .statusbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 18px 28px 0;
+        }
+
+        .pill {
+            border-radius: 999px;
+            padding: 10px 14px;
+            font-size: 13px;
+            letter-spacing: 0.04em;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--muted);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .pill.live {
+            color: #06120f;
+            background: linear-gradient(120deg, var(--ok), var(--accent));
+            border-color: transparent;
+        }
+
+        .pill.error {
+            color: #2d0b00;
+            background: linear-gradient(120deg, #ffbe9d, var(--warn));
+            border-color: transparent;
+        }
+
+        .menu-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 18px 28px 0;
+        }
+
+        .menu-tab {
+            min-height: 46px;
+            padding: 0 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--muted);
+            font: inherit;
+            cursor: pointer;
+            transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+        }
+
+        .menu-tab:hover {
+            border-color: rgba(142, 242, 208, 0.25);
+            color: var(--text);
+        }
+
+        .menu-tab.active {
+            background: linear-gradient(120deg, rgba(142, 242, 208, 0.2), rgba(255, 226, 122, 0.14));
+            color: var(--text);
+            border-color: rgba(142, 242, 208, 0.32);
+        }
+
+        .tab-panel[hidden] {
+            display: none;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+            gap: 0;
+        }
+
+        .rpm-card {
+            padding: 26px 28px 30px;
+            min-height: 380px;
+        }
+
+        .rpm-label {
+            font-size: 14px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .rpm-value {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            margin-top: 20px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .rpm-number {
+            font-size: clamp(88px, 16vw, 168px);
+            line-height: 0.9;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            color: var(--accent-hot);
+            text-shadow: 0 0 30px rgba(255, 226, 122, 0.15);
+        }
+
+        .rpm-unit {
+            font-size: clamp(18px, 3vw, 28px);
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+        }
+
+        .subline {
+            margin-top: 18px;
+            font-size: 15px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .spark-wrap {
+            margin-top: 28px;
+            padding: 18px 18px 10px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .spark-title {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        canvas {
+            width: 100%;
+            height: 160px;
+            display: block;
+        }
+
+        .meta {
+            border-left: 1px solid var(--line-soft);
+            padding: 26px 28px 30px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+        }
+
+        .meta h2,
+        .explorer h2 {
+            margin: 0 0 18px;
+            font-size: 17px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .metric {
+            padding: 14px 16px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        .metric-label {
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 24px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .footnote {
+            margin-top: 22px;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .selected-charts {
+            padding: 0 28px 30px;
+            border-top: 1px solid var(--line-soft);
+        }
+
+        .selected-toolbar {
+            display: flex;
+            gap: 16px;
+            justify-content: space-between;
+            align-items: end;
+            flex-wrap: wrap;
+            padding-top: 24px;
+        }
+
+        .selected-toolbar h2 {
+            margin: 0;
+            font-size: 17px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .selected-toolbar p {
+            margin: 10px 0 0;
+            color: var(--muted);
+            max-width: 68ch;
+            line-height: 1.5;
+        }
+
+        .selected-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .ghost-button {
+            min-height: 42px;
+            padding: 0 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font: inherit;
+            cursor: pointer;
+            transition: background 120ms ease, border-color 120ms ease, opacity 120ms ease;
+        }
+
+        .ghost-button:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(142, 242, 208, 0.26);
+        }
+
+        .ghost-button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .primary-button {
+            min-height: 46px;
+            padding: 0 18px;
+            border-radius: 999px;
+            border: 0;
+            background: linear-gradient(120deg, var(--accent), var(--accent-hot));
+            color: #071319;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 120ms ease, filter 120ms ease, opacity 120ms ease;
+        }
+
+        .primary-button:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+
+        .primary-button:disabled {
+            opacity: 0.45;
+            cursor: default;
+            transform: none;
+        }
+
+        .chart-empty {
+            margin-top: 18px;
+            padding: 22px 24px;
+            border-radius: 22px;
+            border: 1px dashed rgba(255, 255, 255, 0.12);
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.025);
+            line-height: 1.6;
+        }
+
+        .chart-empty[hidden] {
+            display: none;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .chart-card {
+            padding: 20px;
+            border-radius: 24px;
+            border: 1px solid var(--line-soft);
+            background: var(--panel-strong);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+        }
+
+        .chart-card-head {
+            display: flex;
+            gap: 16px;
+            justify-content: space-between;
+            align-items: start;
+            flex-wrap: wrap;
+        }
+
+        .chart-kicker {
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .chart-title {
+            margin: 8px 0 0;
+            font-size: 24px;
+            line-height: 1.15;
+        }
+
+        .chart-tag-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .chart-current {
+            text-align: right;
+            min-width: 148px;
+        }
+
+        .chart-current-value {
+            font-size: clamp(34px, 5vw, 56px);
+            line-height: 0.95;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--accent-hot);
+        }
+
+        .chart-current-unit {
+            margin-top: 6px;
+            color: var(--muted);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .chart-card-subline {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .chart-canvas {
+            width: 100%;
+            height: 240px;
+            display: block;
+            margin-top: 18px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .chart-note {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .import-view {
+            padding: 0 28px 30px;
+        }
+
+        .import-shell {
+            display: grid;
+            gap: 18px;
+            padding-top: 24px;
+        }
+
+        .import-card {
+            border-radius: 24px;
+            border: 1px solid var(--line-soft);
+            background: var(--panel-strong);
+            padding: 22px;
+        }
+
+        .import-card h2,
+        .import-card h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .import-card p {
+            margin: 10px 0 0;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .import-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .import-status-line {
+            margin-top: 14px;
+            color: var(--muted);
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .import-artifacts {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .artifact-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 42px;
+            padding: 0 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .artifact-link[aria-disabled="true"] {
+            pointer-events: none;
+            opacity: 0.45;
+        }
+
+        .import-metric-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .import-placeholder {
+            padding: 20px 22px;
+            border-radius: 20px;
+            border: 1px dashed rgba(255, 255, 255, 0.12);
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.025);
+            line-height: 1.6;
+        }
+
+        .import-placeholder[hidden] {
+            display: none;
+        }
+
+        .import-layout {
+            display: grid;
+            grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .ecu-nav-card {
+            position: sticky;
+            top: 18px;
+            align-self: start;
+        }
+
+        .ecu-tree {
+            display: grid;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .ecu-tree-group {
+            display: grid;
+            gap: 10px;
+        }
+
+        .ecu-tree-group h3 {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .ecu-tree-button {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text);
+            text-align: left;
+            font: inherit;
+            cursor: pointer;
+            transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+        }
+
+        .ecu-tree-button:hover {
+            border-color: rgba(142, 242, 208, 0.28);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-1px);
+        }
+
+        .ecu-tree-button.active {
+            border-color: rgba(142, 242, 208, 0.34);
+            background: linear-gradient(120deg, rgba(142, 242, 208, 0.18), rgba(255, 226, 122, 0.12));
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .ecu-tree-title {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: baseline;
+        }
+
+        .ecu-tree-title strong {
+            font-size: 15px;
+        }
+
+        .ecu-tree-title span {
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .ecu-tree-meta {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .ecu-detail-stack {
+            display: grid;
+            gap: 18px;
+        }
+
+        .ecu-settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .setting-card {
+            min-height: 180px;
+            padding: 18px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .setting-card h4 {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.25;
+        }
+
+        .setting-card p {
+            margin: 8px 0 0;
+            color: var(--muted);
+            line-height: 1.5;
+            font-size: 13px;
+        }
+
+        .setting-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .setting-preview {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .axis-strip {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 18px 20px 0;
+        }
+
+        .axis-chip {
+            display: inline-flex;
+            align-items: center;
+            min-height: 36px;
+            padding: 0 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .map-empty {
+            margin: 18px 20px 20px;
+            padding: 22px 24px;
+            border-radius: 22px;
+            border: 1px dashed rgba(255, 255, 255, 0.12);
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.025);
+            line-height: 1.6;
+        }
+
+        .map-empty[hidden] {
+            display: none;
+        }
+
+        .matrix-wrap {
+            overflow: auto;
+            padding: 18px 20px 20px;
+        }
+
+        .matrix-wrap[hidden] {
+            display: none;
+        }
+
+        .map-table {
+            width: max-content;
+            min-width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 13px;
+        }
+
+        .map-table th,
+        .map-table td {
+            padding: 10px 12px;
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            white-space: nowrap;
+        }
+
+        .map-table th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: rgba(9, 16, 22, 0.98);
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 11px;
+        }
+
+        .map-table .sticky-col {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            background: rgba(9, 16, 22, 0.98);
+            text-align: left;
+        }
+
+        .map-table td.sticky-col {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .map-cell {
+            font-variant-numeric: tabular-nums;
+            color: #071319;
+            font-weight: 700;
+            border-radius: 12px;
+        }
+
+        .explorer {
+            padding: 0 28px 30px;
+            border-top: 1px solid var(--line-soft);
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 16px;
+            justify-content: space-between;
+            align-items: end;
+            flex-wrap: wrap;
+            padding-top: 24px;
+        }
+
+        .toolbar p {
+            margin: 10px 0 0;
+            color: var(--muted);
+            max-width: 70ch;
+            line-height: 1.5;
+        }
+
+        .search-box {
+            min-width: min(100%, 340px);
+        }
+
+        .search-box label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.18);
+            color: var(--text);
+            font: inherit;
+        }
+
+        .search-box input:focus {
+            outline: 1px solid rgba(142, 242, 208, 0.5);
+            border-color: rgba(142, 242, 208, 0.5);
+        }
+
+        .table-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .table-card {
+            border-radius: 22px;
+            border: 1px solid var(--line-soft);
+            background: var(--panel-strong);
+            overflow: hidden;
+        }
+
+        .table-card header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--line-soft);
+        }
+
+        .table-card h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .table-card p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .table-wrap {
+            overflow: auto;
+            max-height: 540px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            white-space: nowrap;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            background: rgba(9, 16, 22, 0.96);
+            z-index: 1;
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        td.label-cell,
+        td.note-cell {
+            white-space: normal;
+        }
+
+        .mono {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .checkbox-head,
+        .checkbox-cell {
+            width: 66px;
+            text-align: center;
+        }
+
+        .channel-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            border-radius: 999px;
+            padding: 0 10px;
+            background: var(--tag-bg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 12px;
+            letter-spacing: 0.03em;
+        }
+
+        .tag.confirmed {
+            background: rgba(154, 240, 143, 0.18);
+            color: #d9ffd4;
+        }
+
+        .tag.partial {
+            background: rgba(255, 226, 122, 0.14);
+            color: #fff0b8;
+        }
+
+        .tag.raw {
+            background: rgba(255, 255, 255, 0.08);
+            color: #d2dade;
+        }
+
+        .tag.archive {
+            background: rgba(255, 142, 114, 0.18);
+            color: #ffd8ce;
+        }
+
+        tr.invalid td {
+            color: #d1abb1;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        input[type="checkbox"] {
+            accent-color: var(--accent);
+        }
+
+        @media (max-width: 980px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .meta {
+                border-left: 0;
+                border-top: 1px solid var(--line-soft);
+            }
+
+            .metric-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .selected-toolbar,
+            .toolbar {
+                align-items: start;
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .import-metric-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .import-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .ecu-nav-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 720px) {
+            body {
+                padding: 14px;
+            }
+
+            .hero,
+            .rpm-card,
+            .meta,
+            .selected-charts,
+            .explorer {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .metric-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .import-metric-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="panel">
+        <section class="hero">
+            <p class="eyebrow">GReddy e-Manage Ultimate</p>
+            <h1>Live Engine Logger</h1>
+            <p>Le flux runtime HTML conserve le RPM en tete, mais affiche maintenant tout le catalogue logger ferme sur la trame live longue A2 08: 106 canaux live, plus les constantes documentees qui existent dans les ressources mais pas dans la trame live actuellement close.</p>
+            <div class="hero-actions">
+                <button id="open-import-view" class="primary-button" type="button">Ouvrir la vue boitier</button>
+            </div>
+        </section>
+
+        <section class="statusbar">
+            <div id="status-pill" class="pill">Initialisation...</div>
+            <div id="status-text" class="pill">USB idle</div>
+            <div id="status-selector" class="pill">Selector -</div>
+        </section>
+
+        <section class="menu-tabs">
+            <button id="menu-live" class="menu-tab active" type="button">Monitoring live</button>
+            <button id="menu-import" class="menu-tab" type="button">Import maps et params</button>
+        </section>
+
+        <section id="live-panel" class="tab-panel">
+
+        <section class="content">
+            <section class="rpm-card">
+                <div class="rpm-label">Regime moteur</div>
+                <div class="rpm-value">
+                    <div id="rpm-number" class="rpm-number">----</div>
+                    <div class="rpm-unit">rpm</div>
+                </div>
+                <div id="subline" class="subline">Aucune trame live recue pour l'instant.</div>
+
+                <div class="spark-wrap">
+                    <div class="spark-title">
+                        <span>Fenetre glissante RPM</span>
+                        <span id="history-size">0 points</span>
+                    </div>
+                    <canvas id="sparkline" width="760" height="160"></canvas>
+                </div>
+            </section>
+
+            <aside class="meta">
+                <h2>Etat du flux</h2>
+                <div class="metric-grid">
+                    <div class="metric">
+                        <div class="metric-label">Dernier echantillon</div>
+                        <div id="sample-count" class="metric-value">0</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Canal RPM</div>
+                        <div id="channel-id" class="metric-value">1101</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Canaux live</div>
+                        <div id="live-count" class="metric-value">0</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Constantes documentees</div>
+                        <div id="documented-count" class="metric-value">0</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Hors trame live</div>
+                        <div id="outside-live-count" class="metric-value">0</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Prefix record</div>
+                        <div id="record-prefix" class="metric-value">-</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Horodatage</div>
+                        <div id="sample-time" class="metric-value">-</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Mapping live</div>
+                        <div id="mapping-status" class="metric-value">-</div>
+                    </div>
+                </div>
+
+                <div class="footnote">
+                    Le RPM reste l'ancre visuelle, mais chaque valeur du record runtime long est maintenant exposee par son index de record, son ID logger, sa valeur brute, sa valeur affichee quand le scaling est ferme, et son niveau de preuve. Les IDs documentes hors trame live fermee restent visibles dans un tableau separe.
+                </div>
+            </aside>
+        </section>
+
+        <section class="selected-charts">
+            <div class="selected-toolbar">
+                <div>
+                    <h2>Graphiques selectionnes</h2>
+                    <p id="selected-summary">Coche une ou plusieurs constantes du tableau live pour ouvrir un grand graphique lisible par constante.</p>
+                </div>
+                <div class="selected-actions">
+                    <div id="selected-chart-count" class="pill">0 graphe</div>
+                    <button id="clear-selection" class="ghost-button" type="button" disabled>Tout decocher</button>
+                </div>
+            </div>
+
+            <div id="chart-empty" class="chart-empty">
+                Les constantes documentees hors trame live restent informatives dans le tableau du bas. Pour tracer une valeur, coche une ligne du tableau des `106` canaux live fermes.
+            </div>
+
+            <div id="chart-grid" class="chart-grid"></div>
+        </section>
+
+        <section class="explorer">
+            <div class="toolbar">
+                <div>
+                    <h2>Catalogue Logger</h2>
+                    <p id="catalog-summary">Chargement du catalogue logger documente...</p>
+                </div>
+                <div class="search-box">
+                    <label for="channel-search">Filtre par ID, label ou note</label>
+                    <input id="channel-search" type="search" placeholder="Ex: 1141, throttle, pressure, timing">
+                </div>
+            </div>
+
+            <div class="table-grid">
+                <section class="table-card">
+                    <header>
+                        <div>
+                            <h3>106 canaux live fermes</h3>
+                            <p>Sequence LG2/live fermee: 1101..1177 puis 1182..1210. Coche une constante pour lui ouvrir un graphique dedie.</p>
+                        </div>
+                        <div class="header-actions">
+                            <div id="live-visible-count" class="pill">0 visibles</div>
+                            <div id="live-selected-count" class="pill">0 coches</div>
+                        </div>
+                    </header>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="checkbox-head">Graph</th>
+                                    <th>Idx</th>
+                                    <th>ID</th>
+                                    <th>Label</th>
+                                    <th>Raw</th>
+                                    <th>Display</th>
+                                    <th>Unit</th>
+                                    <th>Scale</th>
+                                    <th>Mapping</th>
+                                </tr>
+                            </thead>
+                            <tbody id="live-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="table-card">
+                    <header>
+                        <div>
+                            <h3>Constantes documentees hors trame live</h3>
+                            <p>Documentees dans les ressources, mais absentes de la trame live longue actuellement fermee.</p>
+                        </div>
+                        <div id="non-live-visible-count" class="pill">0 visibles</div>
+                    </header>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Label</th>
+                                    <th>Statut</th>
+                                    <th>Note</th>
+                                </tr>
+                            </thead>
+                            <tbody id="non-live-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        </section>
+
+        <section id="import-panel" class="tab-panel import-view" hidden>
+            <div class="import-shell">
+                <section class="import-card">
+                    <div class="import-toolbar">
+                        <div>
+                            <h2>Import direct du boitier</h2>
+                            <p>Lecture seule. Le monitor live relache l'USB pendant l'import, lit les maps et parametres actuels via le chemin `A0 07 04`, puis relance le streaming automatiquement.</p>
+                        </div>
+                        <div class="selected-actions">
+                            <button id="start-import" class="primary-button" type="button">Importer maintenant</button>
+                            <div id="import-phase-pill" class="pill">idle</div>
+                        </div>
+                    </div>
+                    <div id="import-status-text" class="import-status-line">Aucun import encore lance.</div>
+                    <div class="import-artifacts">
+                        <a id="import-json-link" class="artifact-link" href="#" aria-disabled="true">Resultat JSON</a>
+                        <a id="import-em2-link" class="artifact-link" href="#" aria-disabled="true">Projection EM2</a>
+                    </div>
+                </section>
+
+                <section class="meta">
+                    <h2>Resume import</h2>
+                    <div class="metric-grid import-metric-grid">
+                        <div class="metric">
+                            <div class="metric-label">Pages attendues</div>
+                            <div id="import-pages-expected" class="metric-value">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Pages lues</div>
+                            <div id="import-pages-read" class="metric-value">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Pages en erreur</div>
+                            <div id="import-pages-failed" class="metric-value">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Projections appliquees</div>
+                            <div id="import-projection-applied" class="metric-value">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Duree</div>
+                            <div id="import-duration" class="metric-value">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Reprise live</div>
+                            <div id="import-live-resume" class="metric-value">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Modele</div>
+                            <div id="import-model" class="metric-value">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Version</div>
+                            <div id="import-version" class="metric-value">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Device USB</div>
+                            <div id="import-device-name" class="metric-value">-</div>
+                        </div>
+                    </div>
+                </section>
+
+                <div id="import-empty" class="import-placeholder">
+                    Lance un import pour charger dans l'application HTML l'etat actuel maps et parametres du boitier. Le detail des blocs lus et des projections EM2 apparaitra ici apres la lecture.
+                </div>
+
+                <div class="import-layout">
+                    <aside class="import-card ecu-nav-card">
+                        <h2>Navigation ECU</h2>
+                        <p>Arbre direct des familles importe es depuis le boitier, groupees comme dans un logiciel ECU: reglages, maps et tables speciales.</p>
+                        <div id="ecu-page-groups" class="ecu-tree">
+                            <div class="import-placeholder">Aucune page importee pour le moment.</div>
+                        </div>
+                    </aside>
+
+                    <section class="ecu-detail-stack">
+                        <section class="import-card">
+                            <div class="import-toolbar">
+                                <div>
+                                    <h2 id="ecu-page-title">Vue ECU importee</h2>
+                                    <p id="ecu-page-subtitle">Lance un import puis choisis une famille dans la navigation pour afficher ses maps et reglages.</p>
+                                </div>
+                                <div class="selected-actions">
+                                    <div id="ecu-page-kind" class="pill">aucune selection</div>
+                                </div>
+                            </div>
+                            <div class="metric-grid import-metric-grid">
+                                <div class="metric">
+                                    <div class="metric-label">Page</div>
+                                    <div id="ecu-page-hex" class="metric-value">-</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-label">Categorie</div>
+                                    <div id="ecu-page-category" class="metric-value">-</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-label">Sous-pages</div>
+                                    <div id="ecu-page-subcount" class="metric-value">-</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-label">Projections</div>
+                                    <div id="ecu-page-projection-count" class="metric-value">-</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-label">Blocs en erreur</div>
+                                    <div id="ecu-page-error-count" class="metric-value">-</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-label">Vue</div>
+                                    <div id="ecu-page-view-mode" class="metric-value">-</div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="import-card">
+                            <h2>Reglages et sous-pages</h2>
+                            <p>Chaque bloc importe affiche son libelle UI, sa projection EM2 quand elle est connue, et un apercu exploitable des donnees.</p>
+                            <div id="ecu-settings-grid" class="ecu-settings-grid"></div>
+                        </section>
+
+                        <section class="table-card">
+                            <header>
+                                <div>
+                                    <h3>Vue map</h3>
+                                    <p>La grille apparait quand la structure de la famille est suffisamment fermee. Sinon, les cartes de sous-pages ci-dessus restent la vue de reference.</p>
+                                </div>
+                                <div id="ecu-map-shape" class="pill">vue indisponible</div>
+                            </header>
+                            <div id="ecu-axis-strip" class="axis-strip"></div>
+                            <div id="ecu-map-placeholder" class="map-empty">Selectionne une famille importee pour afficher sa grille, ses axes et ses apercus de map.</div>
+                            <div id="ecu-map-wrap" class="matrix-wrap" hidden></div>
+                        </section>
+                    </section>
+                </div>
+
+                <div class="table-grid">
+                    <section class="table-card">
+                        <header>
+                            <div>
+                                <h3>Blocs lus depuis le boitier</h3>
+                                <p>Vue brute page / subpage du snapshot courant recupere sur l'EMU.</p>
+                            </div>
+                            <div id="import-block-count" class="pill">0 bloc</div>
+                        </header>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Page</th>
+                                        <th>Sub</th>
+                                        <th>Taille</th>
+                                        <th>Statut</th>
+                                        <th>Data / erreur</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="import-blocks-body"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="table-card">
+                        <header>
+                            <div>
+                                <h3>Projection vers l'image EM2</h3>
+                                <p>Resume des serializers et regions projetes a partir des blocs importes.</p>
+                            </div>
+                            <div id="import-projection-count" class="pill">0 projection</div>
+                        </header>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Page</th>
+                                        <th>Sub</th>
+                                        <th>Serializer</th>
+                                        <th>Region</th>
+                                        <th>Expected</th>
+                                        <th>Trim</th>
+                                        <th>Statut</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="import-projections-body"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const menuLive = document.getElementById('menu-live');
+        const menuImport = document.getElementById('menu-import');
+        const openImportViewButton = document.getElementById('open-import-view');
+        const livePanel = document.getElementById('live-panel');
+        const importPanel = document.getElementById('import-panel');
+        const statusPill = document.getElementById('status-pill');
+        const statusText = document.getElementById('status-text');
+        const statusSelector = document.getElementById('status-selector');
+        const rpmNumber = document.getElementById('rpm-number');
+        const subline = document.getElementById('subline');
+        const sampleCount = document.getElementById('sample-count');
+        const channelId = document.getElementById('channel-id');
+        const liveCount = document.getElementById('live-count');
+        const documentedCount = document.getElementById('documented-count');
+        const outsideLiveCount = document.getElementById('outside-live-count');
+        const recordPrefix = document.getElementById('record-prefix');
+        const sampleTime = document.getElementById('sample-time');
+        const mappingStatus = document.getElementById('mapping-status');
+        const historySize = document.getElementById('history-size');
+        const catalogSummary = document.getElementById('catalog-summary');
+        const selectedSummary = document.getElementById('selected-summary');
+        const selectedChartCount = document.getElementById('selected-chart-count');
+        const clearSelectionButton = document.getElementById('clear-selection');
+        const chartEmpty = document.getElementById('chart-empty');
+        const chartGrid = document.getElementById('chart-grid');
+        const liveVisibleCount = document.getElementById('live-visible-count');
+        const liveSelectedCount = document.getElementById('live-selected-count');
+        const nonLiveVisibleCount = document.getElementById('non-live-visible-count');
+        const channelSearch = document.getElementById('channel-search');
+        const liveTableBody = document.getElementById('live-table-body');
+        const nonLiveTableBody = document.getElementById('non-live-table-body');
+        const startImportButton = document.getElementById('start-import');
+        const importPhasePill = document.getElementById('import-phase-pill');
+        const importStatusText = document.getElementById('import-status-text');
+        const importJsonLink = document.getElementById('import-json-link');
+        const importEm2Link = document.getElementById('import-em2-link');
+        const importPagesExpected = document.getElementById('import-pages-expected');
+        const importPagesRead = document.getElementById('import-pages-read');
+        const importPagesFailed = document.getElementById('import-pages-failed');
+        const importProjectionApplied = document.getElementById('import-projection-applied');
+        const importDuration = document.getElementById('import-duration');
+        const importLiveResume = document.getElementById('import-live-resume');
+        const importModel = document.getElementById('import-model');
+        const importVersion = document.getElementById('import-version');
+        const importDeviceName = document.getElementById('import-device-name');
+        const importEmpty = document.getElementById('import-empty');
+        const importBlockCount = document.getElementById('import-block-count');
+        const importProjectionCount = document.getElementById('import-projection-count');
+        const importBlocksBody = document.getElementById('import-blocks-body');
+        const importProjectionsBody = document.getElementById('import-projections-body');
+        const ecuPageGroups = document.getElementById('ecu-page-groups');
+        const ecuPageTitle = document.getElementById('ecu-page-title');
+        const ecuPageSubtitle = document.getElementById('ecu-page-subtitle');
+        const ecuPageKind = document.getElementById('ecu-page-kind');
+        const ecuPageHex = document.getElementById('ecu-page-hex');
+        const ecuPageCategory = document.getElementById('ecu-page-category');
+        const ecuPageSubcount = document.getElementById('ecu-page-subcount');
+        const ecuPageProjectionCount = document.getElementById('ecu-page-projection-count');
+        const ecuPageErrorCount = document.getElementById('ecu-page-error-count');
+        const ecuPageViewMode = document.getElementById('ecu-page-view-mode');
+        const ecuSettingsGrid = document.getElementById('ecu-settings-grid');
+        const ecuMapShape = document.getElementById('ecu-map-shape');
+        const ecuAxisStrip = document.getElementById('ecu-axis-strip');
+        const ecuMapPlaceholder = document.getElementById('ecu-map-placeholder');
+        const ecuMapWrap = document.getElementById('ecu-map-wrap');
+        const canvas = document.getElementById('sparkline');
+
+        const rpmHistory = [];
+        const maxHistory = 90;
+        const maxChartHistory = 180;
+        const liveRowMap = new Map();
+        const nonLiveRowMap = new Map();
+        const channelHistoryMap = new Map();
+        const latestChannelState = new Map();
+        const chartCardMap = new Map();
+        const selectedChannelIds = new Set();
+
+        let currentCatalog = null;
+        let invalidMarker = -4096;
+        let pendingSample = null;
+        let renderScheduled = false;
+        let resizeScheduled = false;
+        let lastRenderedSampleCount = null;
+        let activePanel = 'live';
+        let importPollHandle = null;
+        let latestImportState = null;
+        let latestImportResultId = null;
+        let importPageModels = [];
+        let selectedImportPage = null;
+
+        const ECU_PAGE_METADATA = {
+            0x00: { label: 'ROM Scale Header', category: 'Base', kind: 'header', description: 'Header and base ROM scale information.' },
+            0x01: {
+                label: 'Parameter Setting',
+                category: 'Reglages',
+                kind: 'parameter-setting',
+                description: 'Reglages generaux: vehicle, throttle, CH, front panel, A/F target, I/J, IGN, map select et logger.',
+                subpages: {
+                    0: 'Vehicle',
+                    1: 'Throttle',
+                    2: 'CH Setting',
+                    3: 'Front Panel',
+                    4: 'A/F Target',
+                    5: 'I/J',
+                    6: 'IGN',
+                    7: 'Map Select',
+                    8: 'Main Logger',
+                    9: 'A/T Shift',
+                    10: 'Trace',
+                },
+            },
+            0x02: { label: 'Airflow Adjustment Map', category: 'Injection / Airflow', kind: 'generic-map', description: 'ROM scale, load axis and 16 map rows.' },
+            0x03: { label: 'Airflow Output Map', category: 'Injection / Airflow', kind: 'generic-map', description: 'ROM scale, load axis and 16 map rows.' },
+            0x04: { label: 'Boost Limiter Cut Setting', category: 'Reglages', kind: 'raw-settings', description: 'Single adjustment page with compact limiter settings.' },
+            0x05: { label: 'Anti Engine Stall Setting', category: 'Reglages', kind: 'raw-settings', description: 'Compact anti-stall configuration page.' },
+            0x06: { label: 'Injector Adjustment Map 1', category: 'Injection / Airflow', kind: 'generic-map', description: 'Fuel correction table family with ROM scale, load axis and 16 rows.' },
+            0x07: { label: 'Injector Adjustment Map 2', category: 'Injection / Airflow', kind: 'generic-map', description: 'Fuel correction table family with ROM scale, load axis and 16 rows.' },
+            0x08: { label: 'Acceleration Injector Adjustment Map', category: 'Injection / Airflow', kind: 'accel-map', description: 'RPM scale, throttle opening axis and 16 map rows.' },
+            0x09: { label: 'Individual Cylinder Injector Adjustment Map', category: 'Injection / Airflow', kind: 'individual-map', description: 'RPM scale plus per-row individual cylinder injector trims.' },
+            0x0A: { label: 'A/F Target Map', category: 'Injection / Airflow', kind: 'generic-map', description: 'A/F target table with ROM scale, load axis and 16 rows.' },
+            0x0B: { label: 'Vehicle Speed Adjustment Map', category: 'Injection / Airflow', kind: 'generic-map', description: 'Vehicle speed correction family with ROM scale, load axis and 16 rows.' },
+            0x0C: { label: 'Water Temp Adjustment Setting', category: 'Reglages', kind: 'raw-settings', description: 'Compact water temperature adjustment page.' },
+            0x0D: { label: 'Intake Temp Adjustment Setting', category: 'Reglages', kind: 'raw-settings', description: 'Compact intake temperature adjustment page.' },
+            0x0E: { label: 'Rev Limiter Cut Setting', category: 'Reglages', kind: 'raw-settings', description: 'Limiter settings with mixed compact axes and control blocks.' },
+            0x0F: { label: 'Sub Injector Map', category: 'Injection / Airflow', kind: 'generic-map', description: 'Sub injector table family with ROM scale, load axis and 16 rows.' },
+            0x10: { label: 'Ignition Adjustment Map 1', category: 'Ignition / VVT', kind: 'generic-map', description: 'Ignition correction table with ROM scale, load axis and 16 rows.' },
+            0x11: { label: 'Ignition Adjustment Map 2', category: 'Ignition / VVT', kind: 'generic-map', description: 'Ignition correction table with ROM scale, load axis and 16 rows.' },
+            0x12: { label: 'Acceleration Ignition Adjustment Map', category: 'Ignition / VVT', kind: 'accel-map', description: 'RPM scale, throttle opening axis and 16 ignition rows.' },
+            0x13: { label: 'Individual Cylinder Ignition Adjustment Map', category: 'Ignition / VVT', kind: 'individual-map', description: 'RPM scale plus per-row individual cylinder ignition trims.' },
+            0x14: { label: 'Auxiliary Output Setting', category: 'Reglages', kind: 'raw-settings', description: 'Auxiliary output rules and thresholds.' },
+            0x15: { label: 'NVCS Map', category: 'Ignition / VVT', kind: 'raw-settings', description: 'NVCS family with mixed axis and map blocks.' },
+            0x16: { label: 'Analog Output Setting', category: 'Reglages', kind: 'raw-settings', description: 'Analog output configuration page.' },
+            0x17: { label: 'Idle Adjustment Setting', category: 'Reglages', kind: 'raw-settings', description: 'Idle control settings.' },
+            0x1A: { label: 'Unit Data', category: 'Reglages', kind: 'raw-settings', description: 'Unit and device data page.' },
+            0x1B: { label: 'Reserved Group', category: 'Reglages', kind: 'raw-settings', description: 'Reserved compact page still unnamed in UI resources.' },
+            0x1C: { label: 'Water Temp Ignition Adjustment Setting', category: 'Ignition / VVT', kind: 'raw-settings', description: 'Water temperature ignition correction page.' },
+            0x1D: { label: 'Intake Temp Ignition Adjustment Setting', category: 'Ignition / VVT', kind: 'raw-settings', description: 'Intake temperature ignition correction page.' },
+            0x1E: { label: 'Data Sampling Map', category: 'Sampling / Special', kind: 'generic-map', description: 'Sampling map family with ROM scale, load axis, map rows and other control information.' },
+        };
+
+        function formatPageHex(page) {
+            return `0x${page.toString(16).toUpperCase().padStart(2, '0')}`;
+        }
+
+        function pageMeta(page) {
+            return ECU_PAGE_METADATA[page] || {
+                label: `Page ${formatPageHex(page)}`,
+                category: 'Autres',
+                kind: 'raw-settings',
+                description: 'Page importee sans mapping UI detaille ferme a ce stade.',
+            };
+        }
+
+        function kindLabel(kind) {
+            switch (kind) {
+                case 'parameter-setting':
+                    return 'reglages';
+                case 'generic-map':
+                    return 'map 16x16';
+                case 'accel-map':
+                    return 'map accel';
+                case 'individual-map':
+                    return 'map individuelle';
+                case 'header':
+                    return 'header';
+                default:
+                    return 'vue brute';
+            }
+        }
+
+        function standard3130Label(subpage) {
+            if (subpage === 0) {
+                return 'ROM Scale';
+            }
+            if (subpage === 1) {
+                return 'Load Column type/scale';
+            }
+            if (subpage >= 2 && subpage <= 17) {
+                return `Map Data ${String(subpage - 1).padStart(2, '0')}`;
+            }
+            if (subpage === 18) {
+                return 'Other control information';
+            }
+            return `Subpage ${formatPageHex(subpage)}`;
+        }
+
+        function accel3180Label(subpage) {
+            if (subpage === 0) {
+                return 'RPM Scale';
+            }
+            if (subpage === 1) {
+                return 'Throttle Opening Rate';
+            }
+            if (subpage >= 2 && subpage <= 17) {
+                return `Map Data ${String(subpage - 1).padStart(2, '0')}`;
+            }
+            if (subpage === 18) {
+                return 'Return Rate';
+            }
+            return `Subpage ${formatPageHex(subpage)}`;
+        }
+
+        function block3200Label(subpage) {
+            if (subpage === 0) {
+                return 'RPM Scale';
+            }
+            if (subpage >= 1) {
+                return `Map Data ${String(subpage).padStart(2, '0')}`;
+            }
+            return `Subpage ${formatPageHex(subpage)}`;
+        }
+
+        function subpageLabel(page, subpage) {
+            const meta = pageMeta(page);
+            if (meta.subpages && Object.prototype.hasOwnProperty.call(meta.subpages, subpage)) {
+                return meta.subpages[subpage];
+            }
+            if (meta.kind === 'generic-map') {
+                return standard3130Label(subpage);
+            }
+            if (meta.kind === 'accel-map') {
+                return accel3180Label(subpage);
+            }
+            if (meta.kind === 'individual-map') {
+                return block3200Label(subpage);
+            }
+            return `Subpage ${formatPageHex(subpage)}`;
+        }
+
+        function hexToBytes(hex) {
+            if (!hex) {
+                return new Uint8Array(0);
+            }
+            const clean = hex.trim();
+            const out = new Uint8Array(Math.floor(clean.length / 2));
+            for (let index = 0; index < out.length; index += 1) {
+                out[index] = Number.parseInt(clean.slice(index * 2, index * 2 + 2), 16);
+            }
+            return out;
+        }
+
+        function bytesToWords(bytes) {
+            const values = [];
+            for (let index = 0; index + 1 < bytes.length; index += 2) {
+                values.push((bytes[index] << 8) | bytes[index + 1]);
+            }
+            return values;
+        }
+
+        function bytesToDwords(bytes, startIndex = 0) {
+            const values = [];
+            for (let index = startIndex; index + 3 < bytes.length; index += 4) {
+                values.push((((bytes[index] << 24) >>> 0) | (bytes[index + 1] << 16) | (bytes[index + 2] << 8) | bytes[index + 3]) >>> 0);
+            }
+            return values;
+        }
+
+        function extractAsciiPreview(bytes) {
+            let text = '';
+            bytes.forEach((value) => {
+                text += value >= 32 && value <= 126 ? String.fromCharCode(value) : ' ';
+            });
+            const chunks = text.split(/\s+/).filter((chunk) => chunk.length >= 3);
+            return chunks.slice(0, 3).join(' | ');
+        }
+
+        function formatValueList(values, limit = 8) {
+            if (!values || values.length === 0) {
+                return '-';
+            }
+            const shown = values.slice(0, limit).map((value) => `${value}`);
+            return values.length > limit ? `${shown.join(' / ')} ...` : shown.join(' / ');
+        }
+
+        function decode16WordBlock(block) {
+            if (!block || block.error || !block.data_hex) {
+                return null;
+            }
+            const values = bytesToWords(hexToBytes(block.data_hex));
+            return values.length >= 16 ? values.slice(0, 16) : null;
+        }
+
+        function decodeGenericLoadAxis(block) {
+            if (!block || block.error || !block.data_hex) {
+                return null;
+            }
+            const bytes = hexToBytes(block.data_hex);
+            if (bytes.length < 66) {
+                return null;
+            }
+            return {
+                mode: (bytes[0] << 8) | bytes[1],
+                values: bytesToDwords(bytes, 2).slice(0, 16),
+            };
+        }
+
+        function buildImportPageModels(result) {
+            const blocks = Array.isArray(result?.blocks) ? result.blocks : [];
+            const projections = Array.isArray(result?.projections) ? result.projections : [];
+            const blockGroups = new Map();
+            const projectionGroups = new Map();
+
+            blocks.forEach((block) => {
+                if (!blockGroups.has(block.page)) {
+                    blockGroups.set(block.page, []);
+                }
+                blockGroups.get(block.page).push(block);
+            });
+
+            projections.forEach((projection) => {
+                if (!projectionGroups.has(projection.page)) {
+                    projectionGroups.set(projection.page, []);
+                }
+                projectionGroups.get(projection.page).push(projection);
+            });
+
+            return [...blockGroups.entries()].sort((left, right) => left[0] - right[0]).map(([page, pageBlocks]) => {
+                const blocksSorted = [...pageBlocks].sort((left, right) => left.subpage - right.subpage);
+                const pageProjections = [...(projectionGroups.get(page) || [])].sort((left, right) => left.subpage - right.subpage);
+                return {
+                    page,
+                    pageHex: formatPageHex(page),
+                    meta: pageMeta(page),
+                    blocks: blocksSorted,
+                    projections: pageProjections,
+                    blockBySubpage: new Map(blocksSorted.map((block) => [block.subpage, block])),
+                    projectionBySubpage: new Map(pageProjections.map((projection) => [projection.subpage, projection])),
+                    errorCount: blocksSorted.filter((block) => Boolean(block.error)).length,
+                };
+            });
+        }
+
+        function clearNode(node) {
+            node.innerHTML = '';
+        }
+
+        function resetEcuExplorer() {
+            importPageModels = [];
+            selectedImportPage = null;
+            ecuPageGroups.innerHTML = '<div class="import-placeholder">Aucune page importee pour le moment.</div>';
+            ecuPageTitle.textContent = 'Vue ECU importee';
+            ecuPageSubtitle.textContent = 'Lance un import puis choisis une famille dans la navigation pour afficher ses maps et reglages.';
+            ecuPageKind.textContent = 'aucune selection';
+            ecuPageHex.textContent = '-';
+            ecuPageCategory.textContent = '-';
+            ecuPageSubcount.textContent = '-';
+            ecuPageProjectionCount.textContent = '-';
+            ecuPageErrorCount.textContent = '-';
+            ecuPageViewMode.textContent = '-';
+            ecuSettingsGrid.innerHTML = '<div class="import-placeholder">Aucune page selectionnee.</div>';
+            ecuMapShape.textContent = 'vue indisponible';
+            clearNode(ecuAxisStrip);
+            clearNode(ecuMapWrap);
+            ecuMapWrap.hidden = true;
+            ecuMapPlaceholder.hidden = false;
+        }
+
+        function blockPreviewText(pageModel, block) {
+            if (block.error) {
+                return block.error;
+            }
+            const bytes = hexToBytes(block.data_hex || '');
+            const words = bytesToWords(bytes);
+            const lines = [];
+            const ascii = extractAsciiPreview(bytes);
+            if (ascii) {
+                lines.push(`ASCII: ${ascii}`);
+            }
+            if (words.length) {
+                lines.push(`Mots: ${formatValueList(words)}`);
+            }
+            if (block.data_hex) {
+                const preview = block.data_hex.length > 64 ? `${block.data_hex.slice(0, 64)}...` : block.data_hex;
+                lines.push(`Hex: ${preview}`);
+            }
+            const projection = pageModel.projectionBySubpage.get(block.subpage);
+            if (projection && !projection.error) {
+                lines.push(`EM2: ${projection.serializer} / ${projection.region}`);
+            }
+            return lines.join('\n');
+        }
+
+        function buildGenericMapView(pageModel) {
+            const columns = decode16WordBlock(pageModel.blockBySubpage.get(0));
+            const rowAxis = decodeGenericLoadAxis(pageModel.blockBySubpage.get(1));
+            if (!columns || !rowAxis || rowAxis.values.length === 0) {
+                return null;
+            }
+            const rows = [];
+            for (let subpage = 2; subpage <= 17; subpage += 1) {
+                const values = decode16WordBlock(pageModel.blockBySubpage.get(subpage));
+                if (!values) {
+                    continue;
+                }
+                const rowIndex = rows.length;
+                rows.push({
+                    label: `${rowAxis.values[rowIndex] ?? subpageLabel(pageModel.page, subpage)}`,
+                    note: subpageLabel(pageModel.page, subpage),
+                    values,
+                });
+            }
+            if (rows.length === 0) {
+                return null;
+            }
+            return {
+                shape: `${rows.length} x ${columns.length}`,
+                columnAxisLabel: 'RPM',
+                rowAxisLabel: 'Load',
+                columns,
+                rows,
+                axisChips: [
+                    `Axe RPM: ${formatValueList(columns, 6)}`,
+                    `Axe charge: mode ${rowAxis.mode} / ${formatValueList(rowAxis.values, 6)}`,
+                ],
+            };
+        }
+
+        function buildAccelMapView(pageModel) {
+            const columns = decode16WordBlock(pageModel.blockBySubpage.get(0));
+            const rowAxis = decode16WordBlock(pageModel.blockBySubpage.get(1));
+            if (!columns || !rowAxis) {
+                return null;
+            }
+            const rows = [];
+            for (let subpage = 2; subpage <= 17; subpage += 1) {
+                const values = decode16WordBlock(pageModel.blockBySubpage.get(subpage));
+                if (!values) {
+                    continue;
+                }
+                const rowIndex = rows.length;
+                rows.push({
+                    label: `${rowAxis[rowIndex] ?? subpageLabel(pageModel.page, subpage)}`,
+                    note: subpageLabel(pageModel.page, subpage),
+                    values,
+                });
+            }
+            if (rows.length === 0) {
+                return null;
+            }
+            return {
+                shape: `${rows.length} x ${columns.length}`,
+                columnAxisLabel: 'RPM',
+                rowAxisLabel: 'Throttle',
+                columns,
+                rows,
+                axisChips: [
+                    `Axe RPM: ${formatValueList(columns, 6)}`,
+                    `Ouverture papillon: ${formatValueList(rowAxis, 6)}`,
+                ],
+            };
+        }
+
+        function buildIndividualMapView(pageModel) {
+            const columns = decode16WordBlock(pageModel.blockBySubpage.get(0));
+            if (!columns) {
+                return null;
+            }
+            const rows = [];
+            pageModel.blocks.forEach((block) => {
+                if (block.subpage === 0) {
+                    return;
+                }
+                const values = decode16WordBlock(block);
+                if (!values) {
+                    return;
+                }
+                rows.push({
+                    label: subpageLabel(pageModel.page, block.subpage),
+                    note: `Sous-page ${formatPageHex(block.subpage)}`,
+                    values,
+                });
+            });
+            if (rows.length === 0) {
+                return null;
+            }
+            return {
+                shape: `${rows.length} x ${columns.length}`,
+                columnAxisLabel: 'RPM',
+                rowAxisLabel: 'Rows',
+                columns,
+                rows,
+                axisChips: [
+                    `Axe RPM: ${formatValueList(columns, 6)}`,
+                    `Vue ligne: ${rows.map((row) => row.label).slice(0, 4).join(' / ')}${rows.length > 4 ? ' ...' : ''}`,
+                ],
+            };
+        }
+
+        function buildMapView(pageModel) {
+            switch (pageModel.meta.kind) {
+                case 'generic-map':
+                    return buildGenericMapView(pageModel);
+                case 'accel-map':
+                    return buildAccelMapView(pageModel);
+                case 'individual-map':
+                    return buildIndividualMapView(pageModel);
+                default:
+                    return null;
+            }
+        }
+
+        function cellBackground(value, minimum, maximum) {
+            const ratio = maximum === minimum ? 0.5 : (value - minimum) / (maximum - minimum);
+            const hue = 160 - Math.round(ratio * 120);
+            return `hsla(${hue} 84% 72% / 0.92)`;
+        }
+
+        function renderMapTable(mapView) {
+            clearNode(ecuAxisStrip);
+            clearNode(ecuMapWrap);
+
+            if (!mapView) {
+                ecuMapShape.textContent = 'vue indisponible';
+                ecuMapWrap.hidden = true;
+                ecuMapPlaceholder.hidden = false;
+                return;
+            }
+
+            ecuMapShape.textContent = mapView.shape;
+            ecuMapPlaceholder.hidden = true;
+            ecuMapWrap.hidden = false;
+
+            mapView.axisChips.forEach((text) => {
+                const chip = document.createElement('div');
+                chip.className = 'axis-chip';
+                chip.textContent = text;
+                ecuAxisStrip.appendChild(chip);
+            });
+
+            const allValues = mapView.rows.flatMap((row) => row.values);
+            const minimum = Math.min(...allValues);
+            const maximum = Math.max(...allValues);
+            const table = document.createElement('table');
+            table.className = 'map-table';
+
+            const thead = document.createElement('thead');
+            const headRow = document.createElement('tr');
+            const stickyHead = document.createElement('th');
+            stickyHead.className = 'sticky-col';
+            stickyHead.textContent = mapView.rowAxisLabel;
+            headRow.appendChild(stickyHead);
+            mapView.columns.forEach((columnValue) => {
+                const th = document.createElement('th');
+                th.textContent = `${columnValue}`;
+                headRow.appendChild(th);
+            });
+            thead.appendChild(headRow);
+            table.appendChild(thead);
+
+            const tbody = document.createElement('tbody');
+            mapView.rows.forEach((row) => {
+                const tr = document.createElement('tr');
+                const labelCell = document.createElement('td');
+                labelCell.className = 'sticky-col';
+                labelCell.textContent = row.note ? `${row.label} • ${row.note}` : row.label;
+                tr.appendChild(labelCell);
+
+                row.values.forEach((value) => {
+                    const td = document.createElement('td');
+                    td.className = 'map-cell';
+                    td.textContent = `${value}`;
+                    td.style.background = cellBackground(value, minimum, maximum);
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            ecuMapWrap.appendChild(table);
+        }
+
+        function renderSettingsCards(pageModel) {
+            clearNode(ecuSettingsGrid);
+            if (!pageModel) {
+                ecuSettingsGrid.innerHTML = '<div class="import-placeholder">Aucune page selectionnee.</div>';
+                return;
+            }
+
+            pageModel.blocks.forEach((block) => {
+                const card = document.createElement('article');
+                card.className = 'setting-card';
+
+                const title = document.createElement('h4');
+                title.textContent = subpageLabel(pageModel.page, block.subpage);
+                const subtitle = document.createElement('p');
+                subtitle.textContent = `${formatPageHex(block.subpage)} • ${block.data_length} octets`;
+
+                const metaRow = document.createElement('div');
+                metaRow.className = 'setting-meta';
+                metaRow.appendChild(buildTag(block.status || 'raw', block.status === 'ok' ? 'confirmed' : 'archive'));
+                const projection = pageModel.projectionBySubpage.get(block.subpage);
+                if (projection && !projection.error) {
+                    metaRow.appendChild(buildTag(projection.serializer, 'partial'));
+                }
+
+                const preview = document.createElement('div');
+                preview.className = 'setting-preview';
+                preview.textContent = blockPreviewText(pageModel, block);
+
+                card.append(title, subtitle, metaRow, preview);
+                ecuSettingsGrid.appendChild(card);
+            });
+        }
+
+        function renderEcuNavigator() {
+            clearNode(ecuPageGroups);
+            if (importPageModels.length === 0) {
+                ecuPageGroups.innerHTML = '<div class="import-placeholder">Aucune page importee pour le moment.</div>';
+                return;
+            }
+
+            const groups = new Map();
+            importPageModels.forEach((pageModel) => {
+                if (!groups.has(pageModel.meta.category)) {
+                    groups.set(pageModel.meta.category, []);
+                }
+                groups.get(pageModel.meta.category).push(pageModel);
+            });
+
+            groups.forEach((pages, category) => {
+                const group = document.createElement('section');
+                group.className = 'ecu-tree-group';
+                const heading = document.createElement('h3');
+                heading.textContent = category;
+                group.appendChild(heading);
+
+                pages.forEach((pageModel) => {
+                    const button = document.createElement('button');
+                    button.className = 'ecu-tree-button';
+                    if (selectedImportPage === pageModel.page) {
+                        button.classList.add('active');
+                    }
+                    button.type = 'button';
+                    button.addEventListener('click', () => {
+                        selectedImportPage = pageModel.page;
+                        renderEcuSelection();
+                    });
+
+                    const titleRow = document.createElement('div');
+                    titleRow.className = 'ecu-tree-title';
+                    const strong = document.createElement('strong');
+                    strong.textContent = pageModel.meta.label;
+                    const code = document.createElement('span');
+                    code.textContent = pageModel.pageHex;
+                    titleRow.append(strong, code);
+
+                    const meta = document.createElement('div');
+                    meta.className = 'ecu-tree-meta';
+                    meta.textContent = `${pageModel.blocks.length} sous-pages • ${kindLabel(pageModel.meta.kind)}${pageModel.errorCount ? ` • ${pageModel.errorCount} erreur` : ''}`;
+
+                    button.append(titleRow, meta);
+                    group.appendChild(button);
+                });
+
+                ecuPageGroups.appendChild(group);
+            });
+        }
+
+        function renderEcuSelection() {
+            renderEcuNavigator();
+            const pageModel = importPageModels.find((candidate) => candidate.page === selectedImportPage) || null;
+            if (!pageModel) {
+                resetEcuExplorer();
+                return;
+            }
+
+            ecuPageTitle.textContent = pageModel.meta.label;
+            ecuPageSubtitle.textContent = pageModel.meta.description;
+            ecuPageKind.textContent = kindLabel(pageModel.meta.kind);
+            ecuPageHex.textContent = pageModel.pageHex;
+            ecuPageCategory.textContent = pageModel.meta.category;
+            ecuPageSubcount.textContent = `${pageModel.blocks.length}`;
+            ecuPageProjectionCount.textContent = `${pageModel.projections.length}`;
+            ecuPageErrorCount.textContent = `${pageModel.errorCount}`;
+            ecuPageViewMode.textContent = kindLabel(pageModel.meta.kind);
+            renderSettingsCards(pageModel);
+            renderMapTable(buildMapView(pageModel));
+        }
+
+        function renderEcuExplorer(result) {
+            importPageModels = buildImportPageModels(result);
+            if (importPageModels.length === 0) {
+                resetEcuExplorer();
+                return;
+            }
+            if (selectedImportPage == null || !importPageModels.some((pageModel) => pageModel.page === selectedImportPage)) {
+                selectedImportPage = importPageModels[0].page;
+            }
+            renderEcuSelection();
+        }
+
+        function statusClass(status) {
+            if (status === 'confirmed' || status === 'live-106-slot') {
+                return 'confirmed';
+            }
+            if (status === 'correlation-partial' || status === 'provisional-lg2-aligned') {
+                return 'partial';
+            }
+            if (status === 'documented-outside-live-106-slot') {
+                return 'archive';
+            }
+            return 'raw';
+        }
+
+        function buildTag(label, status) {
+            const tag = document.createElement('span');
+            tag.className = `tag ${statusClass(status)}`;
+            tag.textContent = label;
+            return tag;
+        }
+
+        function switchPanel(panelName) {
+            activePanel = panelName;
+            const liveActive = panelName === 'live';
+            menuLive.classList.toggle('active', liveActive);
+            menuImport.classList.toggle('active', !liveActive);
+            livePanel.hidden = !liveActive;
+            importPanel.hidden = liveActive;
+        }
+
+        function setStatus(status) {
+            const connected = Boolean(status.connected);
+            statusPill.textContent = connected ? 'Flux live actif' : 'Flux hors ligne';
+            statusPill.className = connected ? 'pill live' : 'pill error';
+            statusText.textContent = status.error ? `${status.message} (${status.error})` : status.message;
+            statusSelector.textContent = `Selector ${status.selector ?? '-'}`;
+        }
+
+        function formatTime(timestamp) {
+            if (!timestamp) {
+                return '-';
+            }
+            return new Date(timestamp * 1000).toLocaleTimeString('fr-FR');
+        }
+
+        function formatDuration(durationMs) {
+            if (!durationMs) {
+                return '-';
+            }
+            if (durationMs < 1000) {
+                return `${durationMs} ms`;
+            }
+            return `${(durationMs / 1000).toFixed(1)} s`;
+        }
+
+        function setArtifactLink(link, href) {
+            if (!href) {
+                link.href = '#';
+                link.setAttribute('aria-disabled', 'true');
+                return;
+            }
+            link.href = href;
+            link.removeAttribute('aria-disabled');
+        }
+
+        function prepareCanvas(targetCanvas, fallbackWidth, fallbackHeight) {
+            const bounds = targetCanvas.getBoundingClientRect();
+            const width = Math.max(1, Math.round(bounds.width || fallbackWidth));
+            const height = Math.max(1, Math.round(bounds.height || fallbackHeight));
+            const dpr = Math.max(1, window.devicePixelRatio || 1);
+            const bufferWidth = Math.max(1, Math.round(width * dpr));
+            const bufferHeight = Math.max(1, Math.round(height * dpr));
+
+            if (targetCanvas.width !== bufferWidth || targetCanvas.height !== bufferHeight) {
+                targetCanvas.width = bufferWidth;
+                targetCanvas.height = bufferHeight;
+            }
+
+            const context = targetCanvas.getContext('2d');
+            context.setTransform(dpr, 0, 0, dpr, 0, 0);
+            return { context, width, height };
+        }
+
+        function numericPlotValue(channel, rawValue) {
+            if (rawValue === invalidMarker) {
+                return null;
+            }
+            if (channel.scale_status === 'raw' || channel.display_unit === 'raw') {
+                return rawValue;
+            }
+            return rawValue * channel.scale_factor + channel.offset;
+        }
+
+        function formatNumericValue(channel, numericValue) {
+            if (numericValue === null || numericValue === undefined || Number.isNaN(numericValue)) {
+                return '-';
+            }
+            const decimals = Number(channel.display_decimals || 0);
+            return decimals > 0 ? numericValue.toFixed(decimals) : `${Math.round(numericValue)}`;
+        }
+
+        function formatDisplayValue(channel, rawValue) {
+            if (rawValue === invalidMarker) {
+                return 'invalid';
+            }
+            return formatNumericValue(channel, numericPlotValue(channel, rawValue));
+        }
+
+        function unitText(channel) {
+            if (channel.display_unit === 'raw') {
+                return '-';
+            }
+            return channel.display_unit || channel.label_unit || '-';
+        }
+
+        function channelColorTheme(channelId) {
+            const hue = (channelId * 19) % 360;
+            return {
+                line: `hsl(${hue} 78% 70%)`,
+                fill: `hsla(${hue} 82% 62% / 0.18)`,
+                point: `hsl(${hue} 95% 80%)`,
+            };
+        }
+
+        function pushBounded(history, value, limit) {
+            history.push(value);
+            if (history.length > limit) {
+                history.shift();
+            }
+        }
+
+        function channelById(channelId) {
+            if (!currentCatalog) {
+                return null;
+            }
+            return currentCatalog.live_channels.find((channel) => channel.channel_id === channelId) || null;
+        }
+
+        function buildRangeText(channel, history) {
+            const numericValues = history.filter((value) => value !== null && Number.isFinite(value));
+            if (numericValues.length === 0) {
+                return 'aucune valeur valide';
+            }
+            const minimum = Math.min(...numericValues);
+            const maximum = Math.max(...numericValues);
+            return `min ${formatNumericValue(channel, minimum)} / max ${formatNumericValue(channel, maximum)}`;
+        }
+
+        function createChartCard(channel) {
+            const card = document.createElement('article');
+            card.className = 'chart-card';
+            card.dataset.channelId = `${channel.channel_id}`;
+            card.innerHTML = `
+                <div class="chart-card-head">
+                    <div>
+                        <div class="chart-kicker"></div>
+                        <h3 class="chart-title"></h3>
+                        <div class="chart-tag-row"></div>
+                    </div>
+                    <div class="chart-current">
+                        <div class="chart-current-value">-</div>
+                        <div class="chart-current-unit">-</div>
+                    </div>
+                </div>
+                <div class="chart-card-subline">
+                    <span class="chart-current-raw">raw -</span>
+                    <span class="chart-current-range">aucune valeur valide</span>
+                    <span class="chart-current-points">0 point</span>
+                </div>
+                <canvas class="chart-canvas"></canvas>
+                <div class="chart-note"></div>
+            `;
+
+            const refs = {
+                card,
+                kicker: card.querySelector('.chart-kicker'),
+                title: card.querySelector('.chart-title'),
+                tagRow: card.querySelector('.chart-tag-row'),
+                value: card.querySelector('.chart-current-value'),
+                unit: card.querySelector('.chart-current-unit'),
+                raw: card.querySelector('.chart-current-raw'),
+                range: card.querySelector('.chart-current-range'),
+                points: card.querySelector('.chart-current-points'),
+                note: card.querySelector('.chart-note'),
+                canvas: card.querySelector('.chart-canvas'),
+            };
+
+            refs.kicker.textContent = `ch ${channel.record_index} / id ${channel.channel_id}`;
+            refs.title.textContent = channel.label;
+            refs.unit.textContent = unitText(channel);
+            refs.note.textContent = channel.note;
+            refs.tagRow.appendChild(buildTag(channel.scale_status, channel.scale_status));
+            refs.tagRow.appendChild(buildTag(channel.mapping_status, channel.mapping_status));
+            return refs;
+        }
+
+        function updateSelectionState() {
+            liveRowMap.forEach((entry, channelId) => {
+                entry.checkbox.checked = selectedChannelIds.has(channelId);
+            });
+
+            const selectedCount = selectedChannelIds.size;
+            selectedChartCount.textContent = selectedCount === 1 ? '1 graphe' : `${selectedCount} graphes`;
+            liveSelectedCount.textContent = selectedCount === 1 ? '1 coche' : `${selectedCount} coches`;
+            clearSelectionButton.disabled = selectedCount === 0;
+
+            if (selectedCount === 0) {
+                selectedSummary.textContent = 'Coche une ou plusieurs constantes du tableau live pour ouvrir un grand graphique lisible par constante.';
+                chartEmpty.hidden = false;
+            } else {
+                selectedSummary.textContent = `Chaque constante cochee garde une fenetre glissante de ${maxChartHistory} points et reste active meme si sa ligne est filtree.`;
+                chartEmpty.hidden = true;
+            }
+        }
+
+        function drawChannelChart(targetCanvas, channel, history) {
+            const { context, width, height } = prepareCanvas(targetCanvas, 420, 240);
+            context.clearRect(0, 0, width, height);
+
+            context.fillStyle = 'rgba(255,255,255,0.02)';
+            context.fillRect(0, 0, width, height);
+
+            const numericValues = history.filter((value) => value !== null && Number.isFinite(value));
+            if (numericValues.length === 0) {
+                context.fillStyle = 'rgba(245, 244, 236, 0.65)';
+                context.font = '14px Bahnschrift, "Segoe UI Variable Display", sans-serif';
+                context.fillText('Attente de points valides', 18, Math.round(height / 2));
+                return;
+            }
+
+            const minimum = Math.min(...numericValues);
+            const maximum = Math.max(...numericValues);
+            const isFlat = minimum === maximum;
+            const spread = isFlat ? 1 : maximum - minimum;
+            const theme = channelColorTheme(channel.channel_id);
+            const left = 18;
+            const right = width - 18;
+            const top = 20;
+            const bottom = height - 22;
+
+            context.strokeStyle = 'rgba(255,255,255,0.08)';
+            context.lineWidth = 1;
+            for (let step = 0; step <= 4; step += 1) {
+                const y = top + ((bottom - top) / 4) * step;
+                context.beginPath();
+                context.moveTo(left, y);
+                context.lineTo(right, y);
+                context.stroke();
+            }
+
+            context.fillStyle = 'rgba(245, 244, 236, 0.55)';
+            context.font = '12px Bahnschrift, "Segoe UI Variable Display", sans-serif';
+            context.fillText(`max ${formatNumericValue(channel, maximum)}`, left, 14);
+            context.fillText(`min ${formatNumericValue(channel, minimum)}`, left, height - 6);
+
+            context.strokeStyle = theme.line;
+            context.lineWidth = 3;
+            context.lineJoin = 'round';
+            context.lineCap = 'round';
+
+            let segmentOpen = false;
+            let lastPoint = null;
+            context.beginPath();
+            history.forEach((value, index) => {
+                const x = history.length === 1 ? Math.round((left + right) / 2) : left + (index / (history.length - 1)) * (right - left);
+                if (value === null || !Number.isFinite(value)) {
+                    segmentOpen = false;
+                    return;
+                }
+                const ratio = isFlat ? 0.5 : (value - minimum) / spread;
+                const y = bottom - ratio * (bottom - top);
+                if (!segmentOpen) {
+                    context.moveTo(x, y);
+                    segmentOpen = true;
+                } else {
+                    context.lineTo(x, y);
+                }
+                lastPoint = { x, y };
+            });
+            context.stroke();
+
+            if (lastPoint) {
+                context.fillStyle = theme.point;
+                context.beginPath();
+                context.arc(lastPoint.x, lastPoint.y, 5, 0, Math.PI * 2);
+                context.fill();
+            }
+        }
+
+        function refreshChartCard(channelId) {
+            const refs = chartCardMap.get(channelId);
+            const channel = channelById(channelId);
+            if (!refs || !channel) {
+                return;
+            }
+
+            const latest = latestChannelState.get(channelId);
+            const history = channelHistoryMap.get(channelId) || [];
+            refs.value.textContent = latest ? latest.displayText : '-';
+            refs.unit.textContent = unitText(channel);
+            refs.raw.textContent = latest ? `raw ${latest.rawValue}` : 'raw -';
+            refs.range.textContent = buildRangeText(channel, history);
+            refs.points.textContent = history.length === 1 ? '1 point' : `${history.length} points`;
+            drawChannelChart(refs.canvas, channel, history);
+        }
+
+        function renderSelectedCharts() {
+            if (!currentCatalog) {
+                return;
+            }
+
+            const selectedChannels = currentCatalog.live_channels.filter((channel) => selectedChannelIds.has(channel.channel_id));
+            const selectedSet = new Set(selectedChannels.map((channel) => channel.channel_id));
+
+            chartCardMap.forEach((refs, channelId) => {
+                if (!selectedSet.has(channelId)) {
+                    refs.card.remove();
+                    chartCardMap.delete(channelId);
+                }
+            });
+
+            selectedChannels.forEach((channel) => {
+                let refs = chartCardMap.get(channel.channel_id);
+                if (!refs) {
+                    refs = createChartCard(channel);
+                    chartCardMap.set(channel.channel_id, refs);
+                }
+                chartGrid.appendChild(refs.card);
+                refreshChartCard(channel.channel_id);
+            });
+
+            updateSelectionState();
+        }
+
+        function toggleChannelSelection(channelId, isSelected) {
+            if (isSelected) {
+                selectedChannelIds.add(channelId);
+            } else {
+                selectedChannelIds.delete(channelId);
+            }
+            renderSelectedCharts();
+        }
+
+        function clearSelection() {
+            selectedChannelIds.clear();
+            renderSelectedCharts();
+        }
+
+        function resetImportResultTables() {
+            importBlocksBody.innerHTML = '';
+            importProjectionsBody.innerHTML = '';
+            importBlockCount.textContent = '0 bloc';
+            importProjectionCount.textContent = '0 projection';
+        }
+
+        function renderImportResult(result) {
+            latestImportResultId = result?.result_id ?? null;
+            resetImportResultTables();
+            if (!result) {
+                importEmpty.hidden = false;
+                resetEcuExplorer();
+                return;
+            }
+
+            const blocks = Array.isArray(result.blocks) ? result.blocks : [];
+            const projections = Array.isArray(result.projections) ? result.projections : [];
+            importEmpty.hidden = blocks.length > 0 || projections.length > 0;
+            importBlockCount.textContent = blocks.length === 1 ? '1 bloc' : `${blocks.length} blocs`;
+            importProjectionCount.textContent = projections.length === 1 ? '1 projection' : `${projections.length} projections`;
+
+            blocks.forEach((block) => {
+                const row = document.createElement('tr');
+                const pageCell = document.createElement('td');
+                pageCell.className = 'mono';
+                pageCell.textContent = block.page_hex || `${block.page}`;
+                const subCell = document.createElement('td');
+                subCell.className = 'mono';
+                subCell.textContent = block.subpage_hex || `${block.subpage}`;
+                const lenCell = document.createElement('td');
+                lenCell.className = 'mono';
+                lenCell.textContent = `${block.data_length ?? '-'}`;
+                const statusCell = document.createElement('td');
+                statusCell.appendChild(buildTag(block.status || 'raw', block.status === 'ok' ? 'confirmed' : 'archive'));
+                const dataCell = document.createElement('td');
+                dataCell.className = 'note-cell muted';
+                dataCell.textContent = block.error || block.data_hex || '-';
+                row.append(pageCell, subCell, lenCell, statusCell, dataCell);
+                importBlocksBody.appendChild(row);
+            });
+
+            projections.forEach((projection) => {
+                const row = document.createElement('tr');
+                const pageCell = document.createElement('td');
+                pageCell.className = 'mono';
+                pageCell.textContent = projection.page_hex || `${projection.page}`;
+                const subCell = document.createElement('td');
+                subCell.className = 'mono';
+                subCell.textContent = projection.subpage_hex || `${projection.subpage}`;
+                const serializerCell = document.createElement('td');
+                serializerCell.textContent = projection.serializer || '-';
+                const regionCell = document.createElement('td');
+                regionCell.className = 'note-cell muted';
+                regionCell.textContent = projection.region || '-';
+                const expectedCell = document.createElement('td');
+                expectedCell.className = 'mono';
+                expectedCell.textContent = projection.expected_payload_length ?? '-';
+                const trimCell = document.createElement('td');
+                trimCell.className = 'mono';
+                trimCell.textContent = projection.trimmed_zero_tail_bytes ?? '-';
+                const statusCell = document.createElement('td');
+                if (projection.error) {
+                    statusCell.appendChild(buildTag(projection.error, 'archive'));
+                } else {
+                    statusCell.appendChild(buildTag('projected', 'confirmed'));
+                }
+                row.append(pageCell, subCell, serializerCell, regionCell, expectedCell, trimCell, statusCell);
+                importProjectionsBody.appendChild(row);
+            });
+
+            const artifacts = result.artifacts || {};
+            setArtifactLink(importJsonLink, artifacts.result_json_url || null);
+            setArtifactLink(importEm2Link, artifacts.projected_em2_url || null);
+            renderEcuExplorer(result);
+        }
+
+        async function fetchImportResult() {
+            try {
+                const response = await fetch('/import/result', { cache: 'no-store' });
+                if (!response.ok) {
+                    renderImportResult(null);
+                    return;
+                }
+                renderImportResult(await response.json());
+            } catch (error) {
+                importStatusText.textContent = `Impossible de lire le resultat d'import: ${error}`;
+            }
+        }
+
+        function renderImportState(state) {
+            latestImportState = state;
+            const job = state?.job || {};
+            const meta = state?.last_result_meta || null;
+            const running = Boolean(job.running);
+            const hasError = Boolean(job.error) || meta?.status === 'error';
+
+            importPhasePill.textContent = job.phase || 'idle';
+            importPhasePill.className = hasError ? 'pill error' : running ? 'pill live' : 'pill';
+            startImportButton.disabled = running;
+
+            const started = formatTime(job.started_at);
+            const finished = formatTime(job.finished_at);
+            importStatusText.textContent = `${job.message || 'ready'}${job.error ? `\n${job.error}` : ''}${started !== '-' ? `\nDebut: ${started}` : ''}${finished !== '-' ? `\nFin: ${finished}` : ''}`;
+
+            const summary = meta?.summary || {};
+            importPagesExpected.textContent = `${summary.pages_expected ?? job.pages_expected ?? '-'}`;
+            importPagesRead.textContent = `${summary.pages_read ?? '-'}`;
+            importPagesFailed.textContent = `${summary.pages_failed ?? '-'}`;
+            importProjectionApplied.textContent = `${summary.projection_applied ?? '-'}`;
+            importDuration.textContent = formatDuration(summary.duration_ms ?? null);
+            importLiveResume.textContent = summary.live_resume_requested == null ? '-' : summary.live_resume_requested ? 'relance demandee' : 'non';
+            importModel.textContent = meta?.handshake?.model_code || '-';
+            importVersion.textContent = meta?.handshake?.version_word == null ? '-' : `${meta.handshake.version_word}`;
+            importDeviceName.textContent = meta?.device?.product || meta?.device?.manufacturer || '-';
+            setArtifactLink(importJsonLink, meta?.artifacts?.result_json_url || null);
+            setArtifactLink(importEm2Link, meta?.artifacts?.projected_em2_url || null);
+
+            if (meta?.result_id && meta.result_id !== latestImportResultId) {
+                fetchImportResult();
+            }
+        }
+
+        async function fetchImportState() {
+            try {
+                const response = await fetch('/import/state', { cache: 'no-store' });
+                if (!response.ok) {
+                    return;
+                }
+                renderImportState(await response.json());
+            } catch (error) {
+                importStatusText.textContent = `Impossible de lire l'etat d'import: ${error}`;
+            }
+        }
+
+        async function startImport() {
+            startImportButton.disabled = true;
+            try {
+                const response = await fetch('/import/start', { method: 'POST', cache: 'no-store' });
+                const state = await response.json();
+                renderImportState(state);
+                switchPanel('import');
+            } catch (error) {
+                importStatusText.textContent = `Impossible de lancer l'import: ${error}`;
+            } finally {
+                if (!latestImportState?.job?.running) {
+                    startImportButton.disabled = false;
+                }
+            }
+        }
+
+        function openImportPanel() {
+            switchPanel('import');
+            fetchImportState();
+            if (!latestImportResultId || latestImportState?.last_result_meta?.result_id !== latestImportResultId) {
+                fetchImportResult();
+            }
+        }
+
+        function buildLiveTable(catalog) {
+            liveTableBody.innerHTML = '';
+            liveRowMap.clear();
+            catalog.live_channels.forEach((channel) => {
+                const row = document.createElement('tr');
+                row.dataset.search = `${channel.record_index} ${channel.channel_id} ${channel.label} ${channel.note} ${channel.mapping_status} ${channel.scale_status}`.toLowerCase();
+
+                const checkboxCell = document.createElement('td');
+                checkboxCell.className = 'checkbox-cell';
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.className = 'channel-checkbox';
+                checkbox.checked = selectedChannelIds.has(channel.channel_id);
+                checkbox.title = `Afficher ${channel.label}`;
+                checkbox.setAttribute('aria-label', `Afficher ${channel.label}`);
+                checkbox.addEventListener('change', () => {
+                    toggleChannelSelection(channel.channel_id, checkbox.checked);
+                });
+                checkboxCell.appendChild(checkbox);
+
+                const idxCell = document.createElement('td');
+                idxCell.className = 'mono';
+                idxCell.textContent = `${channel.record_index}`;
+
+                const idCell = document.createElement('td');
+                idCell.className = 'mono';
+                idCell.textContent = `${channel.channel_id}`;
+
+                const labelCell = document.createElement('td');
+                labelCell.className = 'label-cell';
+                labelCell.textContent = channel.label;
+
+                const rawCell = document.createElement('td');
+                rawCell.className = 'mono';
+                rawCell.textContent = '-';
+
+                const displayCell = document.createElement('td');
+                displayCell.className = 'mono';
+                displayCell.textContent = '-';
+
+                const unitCell = document.createElement('td');
+                unitCell.textContent = unitText(channel);
+
+                const scaleCell = document.createElement('td');
+                scaleCell.appendChild(buildTag(channel.scale_status, channel.scale_status));
+
+                const mappingCell = document.createElement('td');
+                mappingCell.appendChild(buildTag(channel.mapping_status, channel.mapping_status));
+
+                row.append(checkboxCell, idxCell, idCell, labelCell, rawCell, displayCell, unitCell, scaleCell, mappingCell);
+                liveTableBody.appendChild(row);
+                liveRowMap.set(channel.channel_id, { row, rawCell, displayCell, checkbox });
+            });
+        }
+
+        function buildNonLiveTable(catalog) {
+            nonLiveTableBody.innerHTML = '';
+            nonLiveRowMap.clear();
+            catalog.documented_non_live_constants.forEach((channel) => {
+                const row = document.createElement('tr');
+                row.dataset.search = `${channel.channel_id} ${channel.label} ${channel.note}`.toLowerCase();
+
+                const idCell = document.createElement('td');
+                idCell.className = 'mono';
+                idCell.textContent = `${channel.channel_id}`;
+
+                const labelCell = document.createElement('td');
+                labelCell.className = 'label-cell';
+                labelCell.textContent = channel.label;
+
+                const statusCell = document.createElement('td');
+                statusCell.appendChild(buildTag(channel.live_status, channel.live_status));
+
+                const noteCell = document.createElement('td');
+                noteCell.className = 'note-cell muted';
+                noteCell.textContent = channel.note;
+
+                row.append(idCell, labelCell, statusCell, noteCell);
+                nonLiveTableBody.appendChild(row);
+                nonLiveRowMap.set(channel.channel_id, row);
+            });
+        }
+
+        function renderCatalog(catalog) {
+            currentCatalog = catalog;
+            invalidMarker = Number(catalog.invalid_marker ?? -4096);
+            const liveIds = new Set(catalog.live_channels.map((channel) => channel.channel_id));
+            selectedChannelIds.forEach((channelId) => {
+                if (!liveIds.has(channelId)) {
+                    selectedChannelIds.delete(channelId);
+                }
+            });
+            catalog.live_channels.forEach((channel) => {
+                if (!channelHistoryMap.has(channel.channel_id)) {
+                    channelHistoryMap.set(channel.channel_id, []);
+                }
+            });
+            liveCount.textContent = `${catalog.live_channel_count}`;
+            documentedCount.textContent = `${catalog.documented_constant_count}`;
+            outsideLiveCount.textContent = `${catalog.documented_non_live_count}`;
+            mappingStatus.textContent = catalog.mapping_status || '-';
+            catalogSummary.textContent = `${catalog.live_channel_count} canaux live issus de la trame longue A2 08 et ${catalog.documented_non_live_count} constantes supplementaires documentees dans les ressources mais absentes de la trame live actuellement fermee. Coche une constante live pour lui ouvrir son propre graphique.`;
+            buildLiveTable(catalog);
+            buildNonLiveTable(catalog);
+            renderSelectedCharts();
+            applyFilter();
+        }
+
+        function applyFilter() {
+            const query = channelSearch.value.trim().toLowerCase();
+            let liveVisible = 0;
+            let nonLiveVisible = 0;
+
+            liveRowMap.forEach((entry) => {
+                const matches = !query || entry.row.dataset.search.includes(query);
+                entry.row.hidden = !matches;
+                if (matches) {
+                    liveVisible += 1;
+                }
+            });
+
+            nonLiveRowMap.forEach((row) => {
+                const matches = !query || row.dataset.search.includes(query);
+                row.hidden = !matches;
+                if (matches) {
+                    nonLiveVisible += 1;
+                }
+            });
+
+            liveVisibleCount.textContent = `${liveVisible} visibles`;
+            nonLiveVisibleCount.textContent = `${nonLiveVisible} visibles`;
+        }
+
+        function updateSample(sample) {
+            if (sample.sample_count === lastRenderedSampleCount) {
+                return;
+            }
+            lastRenderedSampleCount = sample.sample_count;
+
+            rpmNumber.textContent = `${sample.rpm}`;
+            sampleCount.textContent = `${sample.sample_count}`;
+            channelId.textContent = `${sample.channel_id}`;
+            recordPrefix.textContent = sample.record_prefix.join(' / ');
+            sampleTime.textContent = formatTime(sample.timestamp);
+            subline.textContent = `${sample.label} • ${sample.mapping_status} • ${sample.live_channel_count} canaux live`;
+
+            rpmHistory.push(sample.rpm);
+            if (rpmHistory.length > maxHistory) {
+                rpmHistory.shift();
+            }
+            historySize.textContent = `${rpmHistory.length} points`;
+            drawSparkline();
+
+            if (!currentCatalog || !Array.isArray(sample.channel_values)) {
+                return;
+            }
+
+            sample.channel_values.forEach((rawValue, index) => {
+                const channel = currentCatalog.live_channels[index];
+                if (!channel) {
+                    return;
+                }
+                const entry = liveRowMap.get(channel.channel_id);
+                if (!entry) {
+                    return;
+                }
+                const plotValue = numericPlotValue(channel, rawValue);
+                const history = channelHistoryMap.get(channel.channel_id) || [];
+                pushBounded(history, plotValue, maxChartHistory);
+                channelHistoryMap.set(channel.channel_id, history);
+                latestChannelState.set(channel.channel_id, {
+                    rawValue,
+                    displayText: formatDisplayValue(channel, rawValue),
+                    plotValue,
+                    sampleCount: sample.sample_count,
+                    timestamp: sample.timestamp,
+                });
+                entry.row.classList.toggle('invalid', rawValue === invalidMarker);
+                entry.rawCell.textContent = `${rawValue}`;
+                entry.displayCell.textContent = formatDisplayValue(channel, rawValue);
+            });
+
+            renderSelectedCharts();
+        }
+
+        function queueSample(sample) {
+            pendingSample = sample;
+            if (renderScheduled) {
+                return;
+            }
+            renderScheduled = true;
+            requestAnimationFrame(() => {
+                renderScheduled = false;
+                const nextSample = pendingSample;
+                pendingSample = null;
+                if (nextSample) {
+                    updateSample(nextSample);
+                }
+            });
+        }
+
+        function drawSparkline() {
+            const { context, width, height } = prepareCanvas(canvas, 760, 160);
+            context.clearRect(0, 0, width, height);
+
+            context.fillStyle = 'rgba(255,255,255,0.02)';
+            context.fillRect(0, 0, width, height);
+
+            if (rpmHistory.length < 2) {
+                return;
+            }
+
+            const min = Math.min(...rpmHistory);
+            const max = Math.max(...rpmHistory);
+            const spread = Math.max(1, max - min);
+
+            context.strokeStyle = 'rgba(255,255,255,0.08)';
+            context.lineWidth = 1;
+            for (let step = 1; step <= 3; step += 1) {
+                const y = (height / 4) * step;
+                context.beginPath();
+                context.moveTo(0, y);
+                context.lineTo(width, y);
+                context.stroke();
+            }
+
+            context.strokeStyle = '#8ef2d0';
+            context.lineWidth = 3;
+            context.beginPath();
+            rpmHistory.forEach((value, index) => {
+                const x = (index / (rpmHistory.length - 1)) * width;
+                const y = height - ((value - min) / spread) * (height - 20) - 10;
+                if (index === 0) {
+                    context.moveTo(x, y);
+                } else {
+                    context.lineTo(x, y);
+                }
+            });
+            context.stroke();
+
+            const last = rpmHistory[rpmHistory.length - 1];
+            const lastX = width;
+            const lastY = height - ((last - min) / spread) * (height - 20) - 10;
+            context.fillStyle = '#ffe27a';
+            context.beginPath();
+            context.arc(lastX - 2, lastY, 5, 0, Math.PI * 2);
+            context.fill();
+        }
+
+        channelSearch.addEventListener('input', applyFilter);
+        clearSelectionButton.addEventListener('click', clearSelection);
+        menuLive.addEventListener('click', () => switchPanel('live'));
+        menuImport.addEventListener('click', openImportPanel);
+        openImportViewButton.addEventListener('click', openImportPanel);
+        startImportButton.addEventListener('click', startImport);
+        window.addEventListener('resize', () => {
+            if (resizeScheduled) {
+                return;
+            }
+            resizeScheduled = true;
+            requestAnimationFrame(() => {
+                resizeScheduled = false;
+                drawSparkline();
+                renderSelectedCharts();
+            });
+        });
+
+        async function bootstrap() {
+            try {
+                const response = await fetch('/state', { cache: 'no-store' });
+                const state = await response.json();
+                if (state.catalog) {
+                    renderCatalog(state.catalog);
+                }
+                if (state.status) {
+                    setStatus(state.status);
+                }
+                await fetchImportState();
+                if (state.last_sample) {
+                    queueSample(state.last_sample);
+                }
+            } catch (error) {
+                statusText.textContent = `Impossible de lire l'etat initial: ${error}`;
+            }
+
+            importPollHandle = window.setInterval(fetchImportState, 1500);
+
+            const stream = new EventSource('/events');
+            stream.addEventListener('snapshot', (event) => {
+                const state = JSON.parse(event.data);
+                if (state.catalog) {
+                    renderCatalog(state.catalog);
+                }
+                if (state.status) {
+                    setStatus(state.status);
+                }
+                if (state.last_sample) {
+                    queueSample(state.last_sample);
+                }
+            });
+            stream.addEventListener('status', (event) => {
+                setStatus(JSON.parse(event.data));
+            });
+            stream.addEventListener('sample', (event) => {
+                queueSample(JSON.parse(event.data));
+            });
+            stream.addEventListener('rpm', (event) => {
+                queueSample(JSON.parse(event.data));
+            });
+            stream.onerror = () => {
+                statusPill.textContent = 'Reconnexion navigateur';
+                statusPill.className = 'pill error';
+            };
+        }
+
+        bootstrap();
+    </script>
+</body>
+
+</html>

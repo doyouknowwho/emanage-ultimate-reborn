@@ -1,0 +1,12 @@
+LIBRARY EmgUsb
+EXPORTS
+    EMGUSB_Open=EMGUSB_Open@4
+    EMGUSB_Close=EMGUSB_Close@4
+    EMGUSB_IsConnected=EMGUSB_IsConnected@0
+    EMGUSB_Write=EMGUSB_Write@16
+    EMGUSB_Read=EMGUSB_Read@16
+    EMGUSB_CheckInQue=EMGUSB_CheckInQue@8
+    EMGUSB_FlushBuffer=EMGUSB_FlushBuffer@12
+    EMGUSB_SetBaudrate=EMGUSB_SetBaudrate@4
+    EMGUSB_SetTimeouts=EMGUSB_SetTimeouts@8
+    EMGUSB_GetTimeouts=EMGUSB_GetTimeouts@8

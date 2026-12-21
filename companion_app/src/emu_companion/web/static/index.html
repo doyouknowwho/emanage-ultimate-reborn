@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EMU Companion Workshop Console</title>
+    <link rel="stylesheet" href="/app.css">
+</head>
+
+<body>
+    <div class="shell">
+        <header class="app-chrome">
+            <div class="title-bar">
+                <div class="brand-lockup">
+                    <p class="chrome-caption">GReddy-inspired operator console</p>
+                    <h1>EMU AI Companion Workshop Console</h1>
+                </div>
+                <div class="title-meta">
+                    <div class="meta-block">
+                        <span class="signal-label">Runtime mode</span>
+                        <strong id="runtime-mode-banner">demo</strong>
+                    </div>
+                    <div class="meta-block">
+                        <span class="signal-label">Last refresh</span>
+                        <strong id="generated-at">--</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-bar" aria-label="Legacy-inspired chrome">
+                <button class="menu-item" type="button" data-menu-key="map_tree">Map Tree</button>
+                <button class="menu-item" type="button" data-menu-key="map_trace">MAP Trace</button>
+                <button class="menu-item" type="button" data-menu-key="parameter_setting">Parameter Setting</button>
+                <button class="menu-item" type="button" data-menu-key="import_data">Import Data</button>
+                <button class="menu-item" type="button" data-menu-key="compare_data">Compare Data</button>
+                <button class="menu-item" type="button" data-menu-key="export_data">Export Data</button>
+            </div>
+            <div class="tool-bar">
+                <div class="toolbar-pane">
+                    <span class="signal-label">Session</span>
+                    <strong id="chat-title">No active session</strong>
+                </div>
+                <div class="toolbar-pane grow">
+                    <span class="signal-label">Work order</span>
+                    <span id="chat-summary">No summary yet.</span>
+                </div>
+                <div class="toolbar-pane">
+                    <span class="signal-label">Current page</span>
+                    <strong id="toolbar-active-page">Unknown</strong>
+                </div>
+                <div class="toolbar-pane toolbar-toggle-pane">
+                    <span class="signal-label">Secondary panel</span>
+                    <button id="toggle-sidebar" class="chrome-button" type="button" aria-expanded="false"
+                        aria-controls="secondary-sidebar">Show panel</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="work-layout">
+            <aside class="presence-rail">
+                <section class="presence-card">
+                    <p class="eyebrow">Control Head</p>
+                    <h2 id="presence-label">Standby</h2>
+                    <p id="presence-detail" class="presence-detail">Waiting for telemetry and operator input.</p>
+                    <div class="signal-grid">
+                        <div class="signal-cell">
+                            <span class="signal-label">Assistant state</span>
+                            <div id="presence-state" class="presence-state neutral">idle</div>
+                        </div>
+                        <div class="signal-cell">
+                            <span class="signal-label">Runtime mode</span>
+                            <strong id="runtime-mode">demo</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="selector-panel">
+                    <div class="section-heading stacked-heading">
+                        <div>
+                            <p class="eyebrow">Companion Setup</p>
+                            <h3>Control Stack</h3>
+                        </div>
+                    </div>
+                    <label>
+                        <span>Provider</span>
+                        <select id="provider-select"></select>
+                    </label>
+                    <label>
+                        <span>Agent</span>
+                        <select id="agent-select"></select>
+                    </label>
+                    <label>
+                        <span>Persona</span>
+                        <select id="persona-select"></select>
+                    </label>
+                    <button id="apply-selection" class="ghost-button">Apply selectors</button>
+                    <div class="selector-readout">
+                        <span class="signal-label">Inference model</span>
+                        <strong id="model-readout">model</strong>
+                    </div>
+                </section>
+
+                <section class="session-panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Map Tree</p>
+                            <h3>Sessions</h3>
+                        </div>
+                        <button id="new-session" class="ghost-button small">New</button>
+                    </div>
+                    <div id="sessions-list" class="session-list"></div>
+                </section>
+            </aside>
+
+            <main class="main-bay">
+                <section class="workspace-page">
+                    <div class="workspace-page-header">
+                        <div>
+                            <p id="workspace-page-kicker" class="eyebrow">Parameter Setting</p>
+                            <h2 id="workspace-page-title">Engine Operating Surface</h2>
+                        </div>
+                        <div class="workspace-page-copy">
+                            <p id="workspace-page-copy">Dedicated workspace view for the selected legacy menu.</p>
+                        </div>
+                    </div>
+                    <div id="workspace-page-body" class="workspace-page-body"></div>
+                </section>
+
+                <section class="chat-bay">
+                    <div class="chat-header">
+                        <div>
+                            <p class="eyebrow">Operator Log</p>
+                            <h2>Workshop Chat</h2>
+                        </div>
+                        <div class="chat-summary">
+                            <p>Use this lane for interpretation, next safe step, and guarded navigation previews.</p>
+                        </div>
+                    </div>
+                    <div id="chat-messages" class="chat-messages"></div>
+                    <form id="chat-form" class="chat-form">
+                        <textarea id="chat-input" rows="3"
+                            placeholder="Ask for a reading interpretation, a safe next step, or a guarded navigation preview."></textarea>
+                        <button type="submit" class="send-button">Send</button>
+                    </form>
+                </section>
+            </main>
+
+            <div id="secondary-sidebar-host" class="secondary-sidebar-host" data-open="false"
+                data-section="recommendations">
+                <aside id="secondary-sidebar" class="right-bench" aria-hidden="true">
+                    <div class="secondary-sidebar-header">
+                        <div>
+                            <p id="secondary-sidebar-kicker" class="eyebrow">Advisor</p>
+                            <h2 id="secondary-sidebar-title">Tuning Recommendation</h2>
+                        </div>
+                        <button id="close-sidebar" class="chrome-icon-button" type="button"
+                            aria-label="Close secondary panel">Close</button>
+                    </div>
+
+                    <section class="telemetry-stack bench-section" data-bench-section="context">
+                        <div class="stack-header">
+                            <div>
+                                <p class="eyebrow">Parameter Setting</p>
+                                <h2>Engine Operating Surface</h2>
+                            </div>
+                            <div class="status-strip">
+                                <span id="box-status" class="status-chip neutral">box</span>
+                                <span id="legacy-status" class="status-chip neutral">legacy</span>
+                                <span id="phase-status" class="status-chip neutral">phase</span>
+                            </div>
+                        </div>
+                        <div class="context-grid">
+                            <article class="context-card">
+                                <div class="context-header">
+                                    <div>
+                                        <h3>Calibration Context</h3>
+                                        <p class="muted">Observed legacy page, safety gate, and runtime transport state.
+                                        </p>
+                                    </div>
+                                </div>
+                                <dl id="software-context" class="definition-grid"></dl>
+                            </article>
+                            <article class="context-card">
+                                <div class="context-header">
+                                    <div>
+                                        <h3>Navigation Previews</h3>
+                                        <p class="muted">Reversible focus and page hints only.</p>
+                                    </div>
+                                </div>
+                                <div id="navigation-list" class="card-list empty"></div>
+                            </article>
+                            <article class="context-card wide">
+                                <div class="context-header">
+                                    <div>
+                                        <h3>Live Constants</h3>
+                                        <p class="muted">Signals, display values, origin path, and evidence floor.</p>
+                                    </div>
+                                </div>
+                                <div class="table-wrap">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Signal</th>
+                                                <th>Value</th>
+                                                <th>Origin</th>
+                                                <th>Evidence</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="telemetry-body"></tbody>
+                                    </table>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="recommendation-panel bench-section" data-bench-section="recommendations">
+                        <div class="section-heading stacked-heading">
+                            <div>
+                                <p class="eyebrow">Advisor</p>
+                                <h2>Tuning Recommendation</h2>
+                            </div>
+                            <span class="bench-note">Observed state only. No automatic write or escalation path.</span>
+                        </div>
+                        <div id="recommendation-list" class="card-list empty"></div>
+                    </section>
+
+                    <section class="approval-panel bench-section" data-bench-section="approvals">
+                        <div class="section-heading stacked-heading">
+                            <div>
+                                <p class="eyebrow">Approval Center</p>
+                                <h2>Guarded Actions</h2>
+                            </div>
+                            <span class="bench-note">Preview first, then request, allow once, deny, or execute
+                                reversible navigation.</span>
+                        </div>
+                        <div id="approval-list" class="card-list empty"></div>
+                        <article class="approval-detail-panel">
+                            <div class="section-heading inline-heading">
+                                <h3>Selected Action</h3>
+                                <span class="bench-note">Audit trail and staged comparison</span>
+                            </div>
+                            <div id="approval-detail" class="approval-detail empty"></div>
+                        </article>
+                    </section>
+                </aside>
+
+                <nav class="secondary-action-rail" aria-label="Secondary panels">
+                    <button id="sidebar-context" class="rail-button" type="button" aria-controls="secondary-sidebar"
+                        aria-pressed="false">
+                        <span class="rail-button-kicker">CTX</span>
+                        <span class="rail-button-label">Context</span>
+                        <span id="sidebar-context-count" class="rail-button-count">0</span>
+                    </button>
+                    <button id="sidebar-recommendations" class="rail-button active" type="button"
+                        aria-controls="secondary-sidebar" aria-pressed="true">
+                        <span class="rail-button-kicker">ADV</span>
+                        <span class="rail-button-label">Advisor</span>
+                        <span id="sidebar-recommendation-count" class="rail-button-count">0</span>
+                    </button>
+                    <button id="sidebar-approvals" class="rail-button" type="button" aria-controls="secondary-sidebar"
+                        aria-pressed="false">
+                        <span class="rail-button-kicker">ACT</span>
+                        <span class="rail-button-label">Actions</span>
+                        <span id="sidebar-approval-count" class="rail-button-count">0</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <footer class="status-bar">
+            <div class="status-cluster">
+                <span class="status-caption">Box</span>
+                <strong id="status-box">unknown</strong>
+            </div>
+            <div class="status-cluster">
+                <span class="status-caption">Original</span>
+                <strong id="status-legacy">unknown</strong>
+            </div>
+            <div class="status-cluster">
+                <span class="status-caption">Phase</span>
+                <strong id="status-phase">idle</strong>
+            </div>
+            <div class="status-cluster grow">
+                <span class="status-caption">Transport</span>
+                <strong id="status-transport">none</strong>
+            </div>
+            <div class="status-cluster">
+                <span class="status-caption">Sessions</span>
+                <strong id="status-session-count">0</strong>
+            </div>
+        </footer>
+    </div>
+    <script src="/app.js"></script>
+</body>
+
+</html>

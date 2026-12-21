@@ -1,0 +1,970 @@
+{
+"1101": {
+"label": "Engine Speed",
+"label_unit": "rpm",
+"display_unit": "rpm",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1102": {
+"label": "Airflow Adjustment",
+"label_unit": "%",
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1103": {
+"label": "Throttle Position",
+"label_unit": "%",
+"display_unit": "%",
+"scale_factor": 0.1,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1104": {
+"label": "Airflow Input",
+"label_unit": "V",
+"display_unit": "V",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "correlation-partial"
+},
+"1105": {
+"label": "Airflow Input",
+"label_unit": "Hz",
+"display_unit": "Hz",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1106": {
+"label": "Airflow Input 2",
+"label_unit": "V",
+"display_unit": "V",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "correlation-partial"
+},
+"1107": {
+"label": "Airflow Output",
+"label_unit": "V",
+"display_unit": "V",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "correlation-partial"
+},
+"1108": {
+"label": "Airflow Output",
+"label_unit": "Hz",
+"display_unit": "Hz",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1109": {
+"label": "I/J Input Duration",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1110": {
+"label": "I/J Input Duty cycle",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1111": {
+"label": "I/J Output Duration",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1112": {
+"label": "I/J Output Duty cycle",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1113": {
+"label": "I/J Adjustment Map",
+"label_unit": "%",
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1114": {
+"label": "I/J Adjustment Map",
+"label_unit": "ms",
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1115": {
+"label": "Sub I/J Duration",
+"label_unit": "ms",
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1116": {
+"label": "Sub I/J Duty cycle",
+"label_unit": "%",
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1117": {
+"label": "Ignition Adjustment Map",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1118": {
+"label": "VTEC IN",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1119": {
+"label": "NVCS",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1120": {
+"label": "Charge Efficiency",
+"label_unit": null,
+"display_unit": "%",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "correlation-partial"
+},
+"1121": {
+"label": "Volumentric Efficiency",
+"label_unit": null,
+"display_unit": "%",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "correlation-partial"
+},
+"1122": {
+"label": "Throttle Voltage",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1123": {
+"label": "Ignition Timing",
+"label_unit": "deg",
+"display_unit": "deg",
+"scale_factor": 0.1,
+"offset": 0.0,
+"scale_status": "ground-truth"
+},
+"1124": {
+"label": "Pressure Sensor",
+"label_unit": "V",
+"display_unit": "V",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "correlation-partial"
+},
+"1125": {
+"label": "Pressure Sensor",
+"label_unit": "kPa",
+"display_unit": "kPa",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1126": {
+"label": "Pressure Sensor",
+"label_unit": "kg/cm2",
+"display_unit": "kg/cm2",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1127": {
+"label": "Pressure Sensor",
+"label_unit": "mmHg",
+"display_unit": "mmHg",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1128": {
+"label": "Pressure Sensor",
+"label_unit": "PSI",
+"display_unit": "PSI",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1129": {
+"label": "Vehicle Speed Input",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1130": {
+"label": "Vehicle Speed Output",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1131": {
+"label": "GReddy Pressure Sensor",
+"label_unit": "kPa",
+"display_unit": "kPa",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1132": {
+"label": "GReddy Pressure Sensor",
+"label_unit": "kg/cm2",
+"display_unit": "kg/cm2",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1133": {
+"label": "GReddy Pressure Sensor",
+"label_unit": "mmHg",
+"display_unit": "mmHg",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1134": {
+"label": "GReddy Pressure Sensor",
+"label_unit": "PSI",
+"display_unit": "PSI",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1135": {
+"label": "GReddy Ait Intake Temp Sensor",
+"label_unit": "C",
+"display_unit": "C",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1136": {
+"label": "GReddy Ait Intake Temp Sensor",
+"label_unit": "F",
+"display_unit": "F",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1137": {
+"label": "GReddy Water Intake Temp Sensor",
+"label_unit": "C",
+"display_unit": "C",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1138": {
+"label": "GReddy Water Intake Temp Sensor",
+"label_unit": "F",
+"display_unit": "F",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1139": {
+"label": "GReddy Oil Intake Temp Sensor",
+"label_unit": "C",
+"display_unit": "C",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1140": {
+"label": "GReddy Oil Intake Temp Sensor",
+"label_unit": "F",
+"display_unit": "F",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1141": {
+"label": "A/F Meter",
+"label_unit": "A/F",
+"display_unit": "A/F",
+"scale_factor": 0.1,
+"offset": 0.0,
+"scale_status": "ground-truth"
+},
+"1142": {
+"label": "Multi Switching System",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1143": {
+"label": "Auxilery Switch",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1144": {
+"label": "Factory Pressure Sensor",
+"label_unit": "kPa",
+"display_unit": "kPa",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1145": {
+"label": "Factory Pressure Sensor",
+"label_unit": "kg/cm2",
+"display_unit": "kg/cm2",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1146": {
+"label": "Factory Pressure Sensor",
+"label_unit": "mmHg",
+"display_unit": "mmHg",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1147": {
+"label": "Factory Pressure Sensor",
+"label_unit": "PSI",
+"display_unit": "PSI",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1148": {
+"label": "Other",
+"label_unit": "V",
+"display_unit": "V",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "correlation-partial"
+},
+"1149": {
+"label": "Water Temp",
+"label_unit": "C",
+"display_unit": "C",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1150": {
+"label": "Water Temp",
+"label_unit": "F",
+"display_unit": "F",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1151": {
+"label": "Intake Temp",
+"label_unit": "C",
+"display_unit": "C",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1152": {
+"label": "Intake Temp",
+"label_unit": "F",
+"display_unit": "F",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1153": {
+"label": "Knock Sensor 1",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1154": {
+"label": "Knock Sensor 2",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1155": {
+"label": "Pressure",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1156": {
+"label": "Accelerator",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1157": {
+"label": "Pressure",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1158": {
+"label": "Accelerator",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1159": {
+"label": "Throttle",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1160": {
+"label": "TURBO",
+"label_unit": "kPa",
+"display_unit": "kPa",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1161": {
+"label": "TURBO",
+"label_unit": "kg/cm2",
+"display_unit": "kg/cm2",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1162": {
+"label": "TURBO",
+"label_unit": "mmHg",
+"display_unit": "mmHg",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1163": {
+"label": "TURBO",
+"label_unit": "PSI",
+"display_unit": "PSI",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1164": {
+"label": "WATER TEMP",
+"label_unit": "C",
+"display_unit": "C",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1165": {
+"label": "WATER TEMP",
+"label_unit": "F",
+"display_unit": "F",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1166": {
+"label": "OIL TEMP",
+"label_unit": "C",
+"display_unit": "C",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1167": {
+"label": "OIL TEMP",
+"label_unit": "F",
+"display_unit": "F",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1168": {
+"label": "TEMP",
+"label_unit": "C",
+"display_unit": "C",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1169": {
+"label": "TEMP",
+"label_unit": "F",
+"display_unit": "F",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1170": {
+"label": "OIL PRESS",
+"label_unit": "kPa",
+"display_unit": "kPa",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1171": {
+"label": "OIL PRESS",
+"label_unit": "kg/cm2",
+"display_unit": "kg/cm2",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1172": {
+"label": "OIL PRESS",
+"label_unit": "mmHg",
+"display_unit": "mmHg",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1173": {
+"label": "OIL PRESS",
+"label_unit": "PSI",
+"display_unit": "PSI",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1174": {
+"label": "FUEL PRESS",
+"label_unit": "kPa",
+"display_unit": "kPa",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1175": {
+"label": "FUEL PRESS",
+"label_unit": "kg/cm2",
+"display_unit": "kg/cm2",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1176": {
+"label": "FUEL PRESS",
+"label_unit": "mmHg",
+"display_unit": "mmHg",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1177": {
+"label": "FUEL PRESS",
+"label_unit": "PSI",
+"display_unit": "PSI",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1178": {
+"label": "EXT.TEMP",
+"label_unit": "C",
+"display_unit": "C",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1179": {
+"label": "EXT.TEMP",
+"label_unit": "F",
+"display_unit": "F",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1180": {
+"label": "AIR/FUEL",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1181": {
+"label": "Rebic4",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1182": {
+"label": "Auxiliary Output",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1183": {
+"label": "Throttle Opening Rate",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1184": {
+"label": "RPM Change Rate",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1185": {
+"label": "REMOTE SWITCH",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1186": {
+"label": "AAC Duty",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1187": {
+"label": "Relay Water Temp",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1188": {
+"label": "Relay Intake Temp",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1189": {
+"label": "Relay Warning",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1190": {
+"label": "Valve Timing",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1191": {
+"label": "Sub I/J Adjustment",
+"label_unit": "%",
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1192": {
+"label": "Sub I/J Adjustment",
+"label_unit": "ms",
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1193": {
+"label": "Pressure",
+"label_unit": "kPa",
+"display_unit": "kPa",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1194": {
+"label": "Pressure",
+"label_unit": "kg/cm2",
+"display_unit": "kg/cm2",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1195": {
+"label": "Pressure",
+"label_unit": "mmHg",
+"display_unit": "mmHg",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1196": {
+"label": "Pressure",
+"label_unit": "PSI",
+"display_unit": "PSI",
+"scale_factor": 0.001,
+"offset": 0.0,
+"scale_status": "confirmed"
+},
+"1197": {
+"label": "I/J (P) Input Duration",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1198": {
+"label": "I/J (P) Input Duty cycle",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1199": {
+"label": "I/J (P) Output Duration",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1200": {
+"label": "I/J (P) Output Duty cycle",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1201": {
+"label": "I/J (S) Input Duration",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1202": {
+"label": "I/J (S) Input Duty cycle",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1203": {
+"label": "I/J (S) Output Duration",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1204": {
+"label": "I/J (S) Output Duty cycle",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1205": {
+"label": "I/J (P2) Input Duration",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1206": {
+"label": "I/J (P2) Input Duty cycle",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1207": {
+"label": "I/J (P2) Output Duration",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1208": {
+"label": "I/J (P2) Output Duty cycle",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1209": {
+"label": "Ignition Timing (L)",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1210": {
+"label": "Ignition Timing (T)",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1211": {
+"label": "IN Valve Timing ECU Value",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1212": {
+"label": "IN Valve Timing MAP Value",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1213": {
+"label": "IN Valve Timing Measured Value",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1214": {
+"label": "EX Valve Timing ECU Value",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1215": {
+"label": "EX Valve Timing MAP Value",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1216": {
+"label": "EX Valve Timing Measured Value",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1217": {
+"label": "VVTL-i",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1218": {
+"label": "VTEC",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1219": {
+"label": "A/F Measured Value 1",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1220": {
+"label": "A/F Measured Value 2",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+},
+"1221": {
+"label": "A/F MAP Value",
+"label_unit": null,
+"display_unit": "raw",
+"scale_factor": 1.0,
+"offset": 0.0,
+"scale_status": "raw"
+}
+}
